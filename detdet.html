@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A question for you 💌</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ffe1ec 0%, #ffc2d4 25%, #ffb3c6 50%, #ffc2d4 75%, #ffe1ec 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #8a2b56;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    button, input, textarea { font-family: inherit; }
+
+    /* Floating background hearts */
+    .bg-heart {
+      position: fixed;
+      bottom: -40px;
+      color: rgba(255, 77, 133, 0.3);
+      animation: floatUp 10s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.6; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity: 0; }
+    }
+
+    /* Top bar */
+    .topbar {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .back-link {
+      color: #a83c6b;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 10px 14px 10px 0;
+    }
+
+    .dots { display: flex; gap: 7px; }
+
+    .dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.7);
+      transition: all 0.3s ease;
+    }
+
+    .dot.on { background: #ff4d85; width: 22px; border-radius: 6px; }
+
+    /* Card */
+    .card {
+      width: 100%;
+      max-width: 460px;
+      margin: auto 0;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      box-shadow: 0 12px 40px rgba(255, 77, 133, 0.25);
+      padding: 28px 20px 24px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .step { display: none; animation: stepIn 0.45s ease; }
+    .step.active { display: block; }
+
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .big-emoji {
+      font-size: 64px;
+      text-align: center;
+      line-height: 1;
+      margin-bottom: 14px;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    h1 {
+      font-size: clamp(24px, 7vw, 30px);
+      line-height: 1.25;
+      color: #a83c6b;
+      text-align: center;
+      text-wrap: balance;
+      margin-bottom: 10px;
+    }
+
+    .date-pill {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 12px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff4d85, #ff7eb3);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 4px 15px rgba(255, 77, 133, 0.3);
+    }
+
+    .sub {
+      text-align: center;
+      color: #c54d80;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      text-wrap: pretty;
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 50px;
+      padding: 13px 26px;
+      border: none;
+      border-radius: 26px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4d85, #ff7eb3);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 4px 15px rgba(255, 77, 133, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.6; cursor: default; }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.7);
+      color: #a83c6b;
+      border: 2px solid rgba(255, 77, 133, 0.4);
+      box-shadow: none;
+    }
+
+    .ask-buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      min-height: 70px;
+    }
+
+    #yesBtn { transition: transform 0.3s ease; }
+
+    #noBtn { transition: left 0.25s ease, top 0.25s ease, transform 0.25s ease; z-index: 50; }
+
+    .tease {
+      text-align: center;
+      min-height: 22px;
+      margin-top: 14px;
+      font-size: 14px;
+      font-style: italic;
+      color: #c54d80;
+    }
+
+    .nav {
+      display: flex;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .nav .btn { flex: 1; }
+    .nav .btn-secondary { flex: 0 0 auto; padding: 13px 20px; }
+
+    /* Choice chips */
+    .choices { display: grid; gap: 10px; }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 56px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      border: 2px solid rgba(255, 77, 133, 0.25);
+      background: rgba(255, 255, 255, 0.75);
+      color: #8a2b56;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .choice .emo { font-size: 24px; flex: 0 0 auto; }
+    .choice small { display: block; font-weight: 400; color: #c54d80; font-size: 12.5px; margin-top: 2px; }
+    .choice .tick { margin-left: auto; opacity: 0; font-size: 18px; transition: opacity 0.2s ease; }
+
+    .choice[aria-pressed="true"] {
+      border-color: #ff4d85;
+      background: linear-gradient(135deg, rgba(255, 77, 133, 0.16), rgba(255, 126, 179, 0.2));
+      box-shadow: 0 4px 14px rgba(255, 77, 133, 0.22);
+      transform: scale(1.01);
+    }
+
+    .choice[aria-pressed="true"] .tick { opacity: 1; }
+
+    .field-label {
+      display: block;
+      margin: 18px 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #a83c6b;
+    }
+
+    .field {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 77, 133, 0.25);
+      background: rgba(255, 255, 255, 0.85);
+      color: #8a2b56;
+      font-size: 16px; /* 16px stops iOS from zooming on focus */
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .field:focus { border-color: #ff4d85; }
+    .field::placeholder { color: #d894b0; }
+
+    textarea.field { min-height: 96px; resize: vertical; }
+
+    .error {
+      min-height: 20px;
+      margin-top: 10px;
+      text-align: center;
+      font-size: 14px;
+      color: #d6336c;
+      font-weight: 600;
+    }
+
+    /* Summary */
+    .summary {
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 18px;
+      padding: 6px 16px;
+      border: 1px dashed rgba(255, 77, 133, 0.45);
+    }
+
+    .summary div { padding: 11px 0; border-bottom: 1px solid rgba(255, 77, 133, 0.15); }
+    .summary div:last-child { border-bottom: none; }
+    .summary dt { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: #c54d80; margin-bottom: 3px; }
+    .summary dd { font-size: 15px; font-weight: 600; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+    .fallback { display: none; margin-top: 14px; text-align: center; }
+    .fallback.show { display: block; }
+    .fallback p { font-size: 14px; color: #c54d80; margin-bottom: 10px; }
+
+    /* Heart burst */
+    .burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 100;
+      animation: burst 1.6s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% { transform: translate(0, 0) scale(0.4); opacity: 1; }
+      100% { transform: translate(var(--dx), var(--dy)) scale(1.4) rotate(var(--rot)); opacity: 0; }
+    }
+
+    @media (min-width: 600px) {
+      .card { padding: 36px 32px 30px; }
+      .choices.two { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, .big-emoji, .bg-heart { animation: none; }
+      .bg-heart { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <a class="back-link" href="index.html">‹ Back</a>
+    <div class="dots" id="dots" aria-hidden="true">
+      <span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+  </div>
+
+  <main class="card">
+
+    <!-- Step 0: the ask -->
+    <section class="step active" data-step="0">
+      <div class="big-emoji">💌</div>
+      <h1>Hi babi, will you be my date?</h1>
+      <span class="date-pill">📅 Sunday, December 13, 2026</span>
+      <p class="sub">Just you, me, and one very good day. What do you say?</p>
+      <div class="ask-buttons">
+        <button class="btn" id="yesBtn" type="button">Yes! 💕</button>
+        <button class="btn btn-secondary" id="noBtn" type="button">No 🙈</button>
+      </div>
+      <p class="tease" id="tease" aria-live="polite"></p>
+    </section>
+
+    <!-- Step 1: time -->
+    <section class="step" data-step="1">
+      <div class="big-emoji">⏰</div>
+      <h1>Yay! What time are you free?</h1>
+      <p class="sub">Pick whatever works for you on the 13th.</p>
+      <div class="choices" id="timeChoices">
+        <button class="choice" type="button" aria-pressed="false" data-value="Late morning (10 AM – 12 NN)"><span class="emo">🌤️</span><span>Late morning<small>10 AM – 12 NN</small></span><span class="tick">💗</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Afternoon (1 PM – 5 PM)"><span class="emo">☀️</span><span>Afternoon<small>1 PM – 5 PM</small></span><span class="tick">💗</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Evening (6 PM – 9 PM)"><span class="emo">🌙</span><span>Evening<small>6 PM – 9 PM</small></span><span class="tick">💗</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Whole day"><span class="emo">🥰</span><span>I'm yours the whole day<small>Let's make it long</small></span><span class="tick">💗</span></button>
+      </div>
+      <label class="field-label" for="exactTime">Or tell me the exact time (optional)</label>
+      <input class="field" id="exactTime" type="text" maxlength="80" placeholder="e.g. 2:30 PM until 8 PM" autocomplete="off" />
+      <p class="error" id="timeError" aria-live="polite"></p>
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-back>‹</button>
+        <button class="btn" type="button" data-next>Next ›</button>
+      </div>
+    </section>
+
+    <!-- Step 2: activities -->
+    <section class="step" data-step="2">
+      <div class="big-emoji">🎀</div>
+      <h1>What do you want to do?</h1>
+      <p class="sub">Choose as many as you like. I'll plan around your picks.</p>
+      <div class="choices two" id="activityChoices">
+        <button class="choice" type="button" aria-pressed="false" data-value="Movie date at the cinema"><span class="emo">🎬</span><span>Movie date<small>Cinema + popcorn</small></span><span class="tick">💗</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Photobooth"><span class="emo">📸</span><span>Photobooth<small>If we find one</small></span><span class="tick">💗</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Dinner date"><span class="emo">🍽️</span><span>Dinner date<small>Somewhere nice</small></span><span class="tick">💗</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Coffee / dessert café"><span class="emo">🍰</span><span>Coffee &amp; dessert<small>Café hopping</small></span><span class="tick">💗</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Arcade"><span class="emo">🕹️</span><span>Arcade<small>I'll win you a prize</small></span><span class="tick">💗</span></button>
+      </div>
+      <label class="field-label" for="ownIdea">Have your own idea? Tell me</label>
+      <input class="field" id="ownIdea" type="text" maxlength="200" placeholder="Anything you want to do" autocomplete="off" />
+      <p class="error" id="activityError" aria-live="polite"></p>
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-back>‹</button>
+        <button class="btn" type="button" data-next>Almost done ›</button>
+      </div>
+    </section>
+
+    <!-- Step 3: summary + send -->
+    <section class="step" data-step="3">
+      <div class="big-emoji">💝</div>
+      <h1>Here's our date plan</h1>
+      <p class="sub">Check it, then send it to me.</p>
+      <dl class="summary" id="summary"></dl>
+      <p class="error" id="sendError" aria-live="polite"></p>
+      <div class="nav">
+        <button class="btn btn-secondary" type="button" data-back>‹</button>
+        <button class="btn" type="button" id="sendBtn">Send my answer 💌</button>
+      </div>
+      <div class="fallback" id="fallback">
+        <p>It didn't go through, but don't worry. Tap below to send it to me directly.</p>
+        <a class="btn btn-secondary" id="mailtoLink" href="#">Send by email instead ✉️</a>
+      </div>
+    </section>
+
+    <!-- Step 4: done -->
+    <section class="step" data-step="4">
+      <div class="big-emoji">🥳</div>
+      <h1>It's a date!</h1>
+      <span class="date-pill">📅 Sunday, December 13, 2026</span>
+      <p class="sub">I got your answer, and I'm already counting the days. Thank you for saying yes, babi. 💕</p>
+      <div class="nav">
+        <a class="btn" href="index.html">Back to your card 🌸</a>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Where her answer is sent (FormSubmit forwards it to this inbox).
+    const SEND_TO = 'kelentero09@gmail.com';
+    const ENDPOINT = 'https://formsubmit.co/ajax/' + SEND_TO;
+    const DATE_LABEL = 'Sunday, December 13, 2026';
+
+    const steps = [...document.querySelectorAll('.step')];
+    const dots = [...document.querySelectorAll('.dot')];
+    let current = 0;
+    let noCount = 0;
+
+    function showStep(n) {
+      current = n;
+      steps.forEach(s => s.classList.toggle('active', Number(s.dataset.step) === n));
+      dots.forEach((d, i) => d.classList.toggle('on', i === Math.min(n, dots.length - 1)));
+      document.getElementById('dots').style.visibility = n === 4 ? 'hidden' : 'visible';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (n === 3) renderSummary();
+    }
+
+    /* ---------- Background hearts ---------- */
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {
+      for (let i = 0; i < 12; i++) {
+        const h = document.createElement('span');
+        h.className = 'bg-heart';
+        h.textContent = ['♥', '❀', '♡'][i % 3];
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.fontSize = 14 + Math.random() * 20 + 'px';
+        h.style.animationDuration = 8 + Math.random() * 8 + 's';
+        h.style.animationDelay = -Math.random() * 12 + 's';
+        document.body.appendChild(h);
+      }
+    }
+
+    function heartBurst(x, y, count = 22) {
+      if (reduceMotion) return;
+      const emojis = ['💕', '💗', '💖', '🌸', '✨', '💘'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'burst';
+        el.textContent = emojis[i % emojis.length];
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 80 + Math.random() * 180;
+        el.style.left = x + 'px';
+        el.style.top = y + 'px';
+        el.style.fontSize = 16 + Math.random() * 18 + 'px';
+        el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+        el.style.setProperty('--dy', Math.sin(angle) * dist - 60 + 'px');
+        el.style.setProperty('--rot', (Math.random() * 120 - 60) + 'deg');
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    }
+
+    /* ---------- The playful "No" button ---------- */
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const tease = document.getElementById('tease');
+    const MAX_DODGES = 7;
+
+    const teases = [
+      "Oops, too slow! 😜",
+      "Hmm, the button seems shy today 🙈",
+      "Are you sure? Try the pink one 👉",
+      "It keeps running away... weird 🤭",
+      "The Yes button is getting bigger for a reason 😌",
+      "Almost! Not really. 😂",
+      "Okay, the No button gave up. 💕"
+    ];
+
+    function dodge(e) {
+      if (noCount >= MAX_DODGES) return; // it has surrendered; let the click through
+      if (e) e.preventDefault();
+      noCount++;
+
+      tease.textContent = teases[Math.min(noCount - 1, teases.length - 1)];
+      yesBtn.style.transform = 'scale(' + (1 + noCount * 0.07) + ')';
+
+      if (noCount >= MAX_DODGES) {
+        // Surrender: come home and turn into a second Yes.
+        noBtn.style.position = '';
+        noBtn.style.left = '';
+        noBtn.style.top = '';
+        noBtn.style.transform = '';
+        noBtn.textContent = 'Fine, YES 💕';
+        noBtn.classList.remove('btn-secondary');
+        return;
+      }
+
+      const pad = 12;
+      const w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+      const maxX = window.innerWidth - w - pad;
+      const maxY = window.innerHeight - h - pad;
+      const yes = yesBtn.getBoundingClientRect();
+      let x, y, tries = 0;
+      do {
+        x = pad + Math.random() * Math.max(0, maxX - pad);
+        y = pad + Math.random() * Math.max(0, maxY - pad);
+        tries++;
+        // keep it from landing on top of the Yes button
+      } while (tries < 20 && x < yes.right + 10 && x + w > yes.left - 10 && y < yes.bottom + 10 && y + h > yes.top - 10);
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.transform = 'rotate(' + (Math.random() * 30 - 15) + 'deg) scale(' + Math.max(0.7, 1 - noCount * 0.05) + ')';
+    }
+
+    noBtn.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dodge(e); });
+    noBtn.addEventListener('pointerdown', dodge);
+    noBtn.addEventListener('click', e => {
+      if (noCount >= MAX_DODGES) return sayYes(e);
+      dodge(e); // keyboard activation
+    });
+
+    function sayYes(e) {
+      const r = (e.currentTarget || yesBtn).getBoundingClientRect();
+      heartBurst(r.left + r.width / 2, r.top + r.height / 2, 28);
+      noBtn.style.display = 'none';
+      setTimeout(() => showStep(1), 450);
+    }
+
+    yesBtn.addEventListener('click', sayYes);
+
+    /* ---------- Choices ---------- */
+    document.querySelectorAll('.choice').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', String(!on));
+        document.getElementById('timeError').textContent = '';
+        document.getElementById('activityError').textContent = '';
+      });
+    });
+
+    const picked = id => [...document.querySelectorAll('#' + id + ' .choice[aria-pressed="true"]')].map(b => b.dataset.value);
+    const val = id => document.getElementById(id).value.trim();
+
+    function answers() {
+      const times = picked('timeChoices');
+      if (val('exactTime')) times.push('Exact: ' + val('exactTime'));
+      const acts = picked('activityChoices');
+      if (val('ownIdea')) acts.push('Her idea: ' + val('ownIdea'));
+      return { times, acts };
+    }
+
+    function validate(step) {
+      const a = answers();
+      if (step === 1 && a.times.length === 0) {
+        document.getElementById('timeError').textContent = 'Pick a time or type one for me 🥺';
+        return false;
+      }
+      if (step === 2 && a.acts.length === 0) {
+        document.getElementById('activityError').textContent = 'Choose at least one, or tell me your idea 💭';
+        return false;
+      }
+      return true;
+    }
+
+    document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+      if (validate(current)) showStep(current + 1);
+    }));
+    document.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => showStep(current - 1)));
+
+    /* ---------- Summary ---------- */
+    function renderSummary() {
+      const a = answers();
+      const rows = [
+        ['Date', DATE_LABEL],
+        ['Time', a.times.join('\n')],
+        ['What we\'ll do', a.acts.join('\n')]
+      ];
+
+      const dl = document.getElementById('summary');
+      dl.textContent = '';
+      rows.forEach(([k, v]) => {
+        const wrap = document.createElement('div');
+        const dt = document.createElement('dt');
+        const dd = document.createElement('dd');
+        dt.textContent = k;
+        dd.textContent = v;
+        wrap.append(dt, dd);
+        dl.appendChild(wrap);
+      });
+    }
+
+    /* ---------- Send ---------- */
+    const sendBtn = document.getElementById('sendBtn');
+
+    function buildPayload() {
+      const a = answers();
+      return {
+        _subject: 'She said YES! Date on Dec 13 💕',
+        _template: 'table',
+        _captcha: 'false',
+        Answer: 'YES 💕',
+        Date: DATE_LABEL,
+        'Time available': a.times.join(' | '),
+        'Wants to do': a.acts.join(' | '),
+        'Times she tried the No button': String(noCount),
+        'Sent at': new Date().toLocaleString()
+      };
+    }
+
+    function setMailto(p) {
+      const body = Object.keys(p).filter(k => k[0] !== '_').map(k => k + ': ' + p[k]).join('\n');
+      document.getElementById('mailtoLink').href =
+        'mailto:' + SEND_TO + '?subject=' + encodeURIComponent(p._subject) + '&body=' + encodeURIComponent(body);
+    }
+
+    sendBtn.addEventListener('click', async () => {
+      const payload = buildPayload();
+      const errorEl = document.getElementById('sendError');
+      errorEl.textContent = '';
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sending... 💌';
+
+      try { localStorage.setItem('dateAnswer', JSON.stringify(payload)); } catch (e) { /* storage unavailable */ }
+
+      try {
+        const res = await fetch(ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'Send failed');
+
+        showStep(4);
+        heartBurst(window.innerWidth / 2, window.innerHeight / 2, 40);
+      } catch (err) {
+        console.error('Could not send:', err);
+        setMailto(payload);
+        document.getElementById('fallback').classList.add('show');
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Try again 💌';
+      }
+    });
+
+    document.getElementById('mailtoLink').addEventListener('click', () => {
+      setTimeout(() => showStep(4), 600);
+    });
+  </script>
+</body>
+</html>
