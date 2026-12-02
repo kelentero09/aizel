@@ -3,221 +3,113 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>Aizel 🌸</title>
-  <meta name="theme-color" content="#ffc2d4" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+  <title>For Aizel</title>
+  <meta name="theme-color" content="#f4efe7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #f4efe7;
+      --card: #fffdf9;
+      --ink: #2b2326;
+      --muted: #7b6e71;
+      --accent: #6e1f35;
+      --accent-soft: #f6ecee;
+      --gold: #b89b6a;
+      --line: #e4dacb;
+      --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+      --sans: 'Helvetica Neue', Helvetica, Arial, 'Segoe UI', sans-serif;
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     html {
-      background: #ffc2d4; /* matches the gradient when the page rubber-bands on phones */
+      background: var(--bg); /* matches the page when it rubber-bands on phones */
       -webkit-text-size-adjust: 100%;
-    }
-
-    button {
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation; /* no double-tap zoom when tapping quickly */
-      user-select: none;
-      -webkit-user-select: none;
-      font-family: inherit;
     }
 
     body {
       min-height: 100vh;
       min-height: 100dvh;
-      padding: max(24px, env(safe-area-inset-top)) 0 max(24px, env(safe-area-inset-bottom));
+      padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
       overflow-x: hidden;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      /* Soft pink gradients */
-      background: linear-gradient(135deg, #ffe1ec 0%, #ffc2d4 25%, #ffb3c6 50%, #ffc2d4 75%, #ffe1ec 100%);
-      background-size: 400% 400%;
-      animation: gradientShift 15s ease infinite;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
       display: flex;
       justify-content: center;
       align-items: center;
-      color: #8a2b56; /* Deep pink text */
-      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' style='font-size:24px;'><text y='20'>✨</text></svg>") 12 12, auto;
     }
 
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    /* Floating hearts */
-    .sparkle {
-      position: fixed;
-      pointer-events: none;
-      font-size: 14px;
-      animation: sparkleFade 1s linear forwards;
-      z-index: 9999;
-    }
-
-    @keyframes sparkleFade {
-      0% { transform: scale(0) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(-20px) scale(1.5) rotate(90deg); opacity: 0; }
-    }
-
-    .heart {
-      position: fixed;
-      top: 0;
-      color: rgba(255, 77, 133, 0.4); /* Hot pink */
-      animation: floatUp 8s linear infinite;
-      pointer-events: auto;
+    button {
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation; /* no double-tap zoom when tapping quickly */
+      user-select: none;
+      -webkit-user-select: none;
       cursor: pointer;
-      text-shadow: 0 0 10px rgba(255, 77, 133, 0.3);
-      transition: transform 0.3s ease, filter 0.3s ease;
-      z-index: 5;
     }
 
-    @media (hover: hover) {
-      .heart:hover {
-        transform: scale(1.5);
-        filter: brightness(1.3);
-      }
+    button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
     }
 
-    @keyframes floatUp {
-      0% { transform: translateY(100vh) scale(0.3) rotate(0deg); opacity: 0; }
-      10% { opacity: 0.6; }
-      50% { opacity: 0.8; }
-      90% { opacity: 0.4; }
-      100% { transform: translateY(-10vh) scale(1) rotate(360deg); opacity: 0; }
-    }
-
-    /* Glassmorphism card */
+    /* Card with an inner hairline frame, like a printed invitation */
     .card {
-      background: rgba(255, 255, 255, 0.25);
-      transition: transform 0.4s ease, box-shadow 0.4s ease;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      padding: 50px 40px;
-      border-radius: 30px;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      box-shadow: 0 20px 50px rgba(43, 35, 38, 0.08);
+      padding: 14px;
+      animation: fadeIn 0.8s ease-out;
+    }
+
+    .frame {
+      border: 1px solid var(--gold);
+      border-radius: 2px;
+      padding: 34px 18px 22px;
       text-align: center;
-      width: 90%;
-      max-width: 420px;
-      box-shadow: 
-        0 8px 32px rgba(255, 77, 133, 0.15),
-        0 0 60px rgba(255, 126, 179, 0.1),
-        inset 0 0 30px rgba(255, 255, 255, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.4);
-      animation: fadeIn 1.5s ease-out;
-      position: relative;
-      z-index: 10;
     }
 
-    /* Hover effects only where there is a real pointer, so they don't stick after a tap */
-    @media (hover: hover) {
-      .card:hover {
-        transform: translateY(-5px);
-        box-shadow:
-          0 12px 40px rgba(255, 77, 133, 0.25),
-          0 0 70px rgba(255, 126, 179, 0.2),
-          inset 0 0 30px rgba(255, 255, 255, 0.5);
-      }
-    }
-    
     @keyframes fadeIn {
-      from { 
-        opacity: 0; 
-        transform: translateY(30px) scale(0.95); 
-      }
-      to { 
-        opacity: 1; 
-        transform: translateY(0) scale(1); 
-      }
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .card::before {
-      content: '';
-      position: absolute;
-      top: -2px;
-      left: -2px;
-      right: -2px;
-      bottom: -2px;
-      background: linear-gradient(135deg, rgba(255, 77, 133, 0.3), rgba(255, 126, 179, 0.3), rgba(255, 77, 133, 0.3));
-      border-radius: 32px;
-      z-index: -1;
-      opacity: 0.5;
-      filter: blur(8px);
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: 28px;
-      margin-bottom: 15px;
-      font-weight: 600;
-      color: #a83c6b;
-      text-shadow: 0 2px 10px rgba(255, 77, 133, 0.2);
-      min-height: 40px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(30px, 8.6vw, 38px);
+      line-height: 1.15;
+      min-height: 1.15em;
+      text-wrap: balance;
+    }
+
+    .rule {
+      width: 44px;
+      height: 1px;
+      background: var(--gold);
+      margin: 20px auto;
     }
 
     .subtitle {
-      min-height: 24px;
-      font-size: 15px;
-      opacity: 0.85;
+      font-size: 14.5px;
       line-height: 1.6;
-      margin-bottom: 25px;
-      color: #c54d80;
-    }
-
-    .compliment {
-      font-size: 16px;
-      font-style: italic;
-      color: #d15c8c;
-      flex: 1;
-      opacity: 0;
-      animation: fadeInCompliment 0.8s ease forwards;
-      line-height: 1.5;
-    }
-
-    .phrase-container {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 15px;
-      min-height: 100px; /* keeps the card from jumping between short and long phrases */
-      margin-bottom: 25px;
-    }
-
-    .arrow-btn {
-      padding: 0;
-      background: rgba(255, 255, 255, 0.4);
-      border: 2px solid rgba(255, 77, 133, 0.3);
-      border-radius: 50%;
-      width: 40px;
-      height: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 18px;
-      color: #a83c6b;
-      transition: all 0.3s ease;
-      flex-shrink: 0;
-    }
-
-    @media (hover: hover) {
-      .arrow-btn:hover {
-        background: rgba(255, 77, 133, 0.2);
-        transform: scale(1.1);
-        border-color: rgba(255, 77, 133, 0.5);
-      }
-    }
-
-    .arrow-btn:active {
-      transform: scale(0.9);
-      background: rgba(255, 77, 133, 0.25);
-    }
-
-    @keyframes fadeInCompliment {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      color: var(--muted);
+      margin-bottom: 16px;
     }
 
     /* Mood selector */
@@ -225,256 +117,119 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 22px;
     }
 
     .mood-btn {
-      padding: 10px 18px;
-      border: 2px solid rgba(255, 77, 133, 0.3);
-      border-radius: 20px;
-      background: rgba(255, 255, 255, 0.4);
-      cursor: pointer;
-      font-size: 16px;
-      transition: all 0.3s ease;
-      color: #a83c6b;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    @media (hover: hover) {
-      .mood-btn:hover {
-        background: rgba(255, 77, 133, 0.2);
-        transform: scale(1.05);
-      }
+      min-height: 40px;
+      padding: 8px 15px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 18px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
 
     .mood-btn.active {
-      background: linear-gradient(135deg, rgba(255, 77, 133, 0.6), rgba(255, 126, 179, 0.6));
-      color: white;
-      border-color: transparent;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
 
-    .action-buttons {
+    /* Message: full width, arrows underneath */
+    .phrase-container {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: 15px;
+      gap: 12px 28px;
+      padding: 20px 0;
+      margin-bottom: 22px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
     }
 
-    button {
-      padding: 14px 24px;
-      border: none;
-      border-radius: 25px;
-      cursor: pointer;
-      background: linear-gradient(135deg, rgba(255, 77, 133, 0.8), rgba(255, 126, 179, 0.8));
-      color: white;
-      font-weight: 600;
-      font-size: 14px;
-      letter-spacing: 0.5px;
-      box-shadow: 
-        0 4px 15px rgba(255, 77, 133, 0.3),
-        0 0 20px rgba(255, 126, 179, 0.2);
-      transition: all 0.3s ease;
-      position: relative;
-      overflow: hidden;
+    .compliment {
+      order: -1;
+      flex: 0 0 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 112px; /* keeps the card from jumping between short and long phrases */
+      font-family: var(--serif);
+      font-size: 21px;
+      font-style: italic;
+      line-height: 1.4;
+      color: var(--accent);
+      text-wrap: pretty;
+      opacity: 0;
+      animation: fadeInCompliment 0.8s ease forwards;
+      touch-action: pan-y; /* lets the swipe gesture work without blocking scroll */
+    }
+
+    @keyframes fadeInCompliment {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .arrow-btn {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      font-size: 20px;
+      color: var(--accent);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .arrow-btn:active { background: var(--accent-soft); }
+
+    /* Actions */
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .btn {
+      min-height: 50px;
+      padding: 12px 10px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      line-height: 1.3;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      grid-column: 1 / -1;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
 
     @media (hover: hover) {
-      button:hover {
-        transform: translateY(-2px);
-        box-shadow:
-          0 6px 20px rgba(255, 77, 133, 0.4),
-          0 0 30px rgba(255, 126, 179, 0.3);
-      }
+      .mood-btn:hover, .arrow-btn:hover, .btn:hover { border-color: var(--accent); }
+      .btn-primary:hover { background: #5a182b; }
     }
 
-    button:active {
-      transform: scale(0.96);
-    }
-
-    button:focus-visible {
-      outline: 3px solid #a83c6b;
-      outline-offset: 3px;
-    }
-
-    button::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 0;
-      height: 0;
-      background: rgba(255, 255, 255, 0.3);
-      border-radius: 50%;
-      transform: translate(-50%, -50%);
-      transition: width 0.6s, height 0.6s;
-    }
-
-    button:active::after {
-      width: 200px;
-      height: 200px;
-    }
-
-    /* Typing cursor */
-    .cursor {
-      display: inline-block;
-      width: 2px;
-      height: 28px;
-      background: #ff4d85;
-      margin-left: 2px;
-      animation: blink 1s infinite;
-      vertical-align: middle;
-    }
-
-    @keyframes blink {
-      0%, 50% { opacity: 1; }
-      51%, 100% { opacity: 0; }
-    }
-
-    /* Heart burst effect */
-    .heart-burst {
-      position: fixed;
-      pointer-events: none;
-      z-index: 1000;
-    }
-
-    .heart-burst span {
-      position: absolute;
-      font-size: 24px;
-      animation: burst 1s ease-out forwards;
-    }
-
-    @keyframes burst {
-      0% {
-        transform: translate(0, 0) scale(0);
-        opacity: 1;
-      }
-      100% {
-        transform: translate(var(--tx), var(--ty)) scale(1);
-        opacity: 0;
-      }
-    }
-
-    /* Responsive design */
-    @media (max-width: 480px) {
-      .card {
-        width: calc(100% - 32px);
-        padding: 32px 20px 24px;
-        border-radius: 26px;
-      }
-
-      h1 {
-        font-size: 22px;
-        margin-bottom: 10px;
-      }
-
-      .subtitle {
-        font-size: 14px;
-        margin-bottom: 20px;
-      }
-
-      /* Moods: one tidy row of five tiles, emoji on top */
-      .mood-selector {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 6px;
-        margin-bottom: 16px;
-      }
-
-      .mood-btn {
-        flex-direction: column;
-        justify-content: center;
-        gap: 4px;
-        min-height: 60px;
-        padding: 8px 2px;
-        border-radius: 16px;
-        border-width: 1.5px;
-        font-size: 11px;
-        letter-spacing: 0;
-      }
-
-      .mood-emoji {
-        font-size: 22px;
-        line-height: 1;
-      }
-
-      /* Message gets the full card width; arrows sit underneath it */
-      .phrase-container {
-        flex-wrap: wrap;
-        gap: 10px 28px;
-        min-height: 0;
-        margin-bottom: 20px;
-      }
-
-      .compliment {
-        order: -1;
-        flex: 0 0 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 100px;
-        font-size: 16px;
-        touch-action: pan-y; /* lets the swipe gesture work without blocking scroll */
-      }
-
-      .arrow-btn {
-        width: 44px;
-        height: 44px;
-        font-size: 20px;
-      }
-
-      /* Actions: even 2 x 2 grid with thumb-sized buttons */
-      .action-buttons {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-top: 0;
-      }
-
-      .action-buttons button {
-        min-height: 50px;
-        padding: 10px 8px;
-        font-size: 13px;
-        line-height: 1.2;
-        letter-spacing: 0;
-        border-radius: 18px;
-      }
-
-      .glow {
-        width: 220px;
-        height: 220px;
-      }
-    }
-
-    /* Very small phones */
-    @media (max-width: 340px) {
-      .card {
-        width: calc(100% - 20px);
-        padding: 26px 14px 20px;
-      }
-
-      .mood-btn {
-        font-size: 10px;
-      }
-    }
-
-    /* Soft glow effect */
-    .glow {
-      position: fixed;
-      width: 300px;
-      height: 300px;
-      background: radial-gradient(circle, rgba(255, 77, 133, 0.15) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
-      animation: glowPulse 4s ease-in-out infinite;
-    }
-
-    @keyframes glowPulse {
-      0%, 100% { transform: scale(1); opacity: 0.5; }
-      50% { transform: scale(1.2); opacity: 0.8; }
+    @media (min-width: 600px) {
+      .frame { padding: 44px 34px 30px; }
     }
 
     /* Calm everything down for people who ask for less motion */
@@ -489,454 +244,504 @@
 </head>
 
 <body>
-  <div class="glow" style="top: 10%; left: 10%;"></div>
-  <div class="glow" style="bottom: 10%; right: 10%; animation-delay: 2s;"></div>
+  <main class="card">
+    <div class="frame">
+      <p class="eyebrow">For Aizel</p>
+      <h1 id="greeting"></h1>
+      <div class="rule"></div>
+      <p class="subtitle">How are you feeling today?</p>
 
-  <div class="card">
-    <h1 id="greeting"></h1>
-    <p class="subtitle" id="subtitle"></p>
-    
-    <div class="mood-selector" id="moodSelector">
-      <button class="mood-btn" data-mood="happy" aria-pressed="false"><span class="mood-emoji">😊</span>Happy</button>
-      <button class="mood-btn" data-mood="sad" aria-pressed="false"><span class="mood-emoji">😢</span>Sad</button>
-      <button class="mood-btn" data-mood="tired" aria-pressed="false"><span class="mood-emoji">😴</span>Tired</button>
-      <button class="mood-btn" data-mood="loved" aria-pressed="false"><span class="mood-emoji">💕</span>Loved</button>
-      <button class="mood-btn" data-mood="excited" aria-pressed="false"><span class="mood-emoji">🎉</span>Excited</button>
-    </div>
+      <div class="mood-selector" id="moodSelector">
+        <button class="mood-btn" data-mood="happy" aria-pressed="false">Happy</button>
+        <button class="mood-btn" data-mood="sad" aria-pressed="false">Sad</button>
+        <button class="mood-btn" data-mood="tired" aria-pressed="false">Tired</button>
+        <button class="mood-btn" data-mood="loved" aria-pressed="false">Loved</button>
+        <button class="mood-btn" data-mood="excited" aria-pressed="false">Excited</button>
+      </div>
 
-    <div class="phrase-container">
-      <button class="arrow-btn" id="prevBtn" onclick="previousPhrase()" aria-label="Previous message">‹</button>
-      <p class="compliment" id="compliment" aria-live="polite"></p>
-      <button class="arrow-btn" id="nextBtn" onclick="nextPhrase()" aria-label="Next message">›</button>
+      <div class="phrase-container">
+        <button class="arrow-btn" id="prevBtn" onclick="previousPhrase()" aria-label="Previous message">‹</button>
+        <p class="compliment" id="compliment" aria-live="polite"></p>
+        <button class="arrow-btn" id="nextBtn" onclick="nextPhrase()" aria-label="Next message">›</button>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn" onclick="sendVirtualHug()">A hug</button>
+        <button class="btn" onclick="sendLove()">A kind word</button>
+        <button class="btn" onclick="makeSmile()">Another note</button>
+        <button class="btn" onclick="window.location.href='animated-flower.html'">Flowers</button>
+        <button class="btn btn-primary" onclick="window.location.href='detdet.html'">An invitation</button>
+        <!-- <button class="btn" onclick="window.location.href='gallery.html'">Moments</button> -->
+      </div>
     </div>
-    
-    <div class="action-buttons">
-      <button onclick="sendVirtualHug()">🤗 Virtual Hug</button>
-      <button onclick="sendLove()">💕 Send Love</button>
-      <button onclick="makeSmile()">✨ Make You Smile</button>
-      <button onclick="window.location.href='animated-flower.html'">🌸 See Flower</button>
-      <button onclick="window.location.href='detdet.html'">💌 I Have a Question</button>
-      <!-- <button onclick="window.location.href='gallery.html'">📸 See Gallery</button> -->
-    </div>
-  </div>
+  </main>
 
   <script>
     const greetings = [
-      "Hello, babi 💕",
-      "Hey there, babs ✨",
-      "Hi bab 🌸",
-      "Hello, my beautiful soul 💗"
-    ];
-
-    const subtitles = [
-      "How are you feeling today, babi?",
-      "Pick your mood below ↓",
-      "This space is all about you",
-      "Let's match the vibe to your heart"
+      "Hello, Aizel.",
+      "Good to see you, Aizel.",
+      "Welcome back, Aizel.",
+      "A note for you, Aizel."
     ];
 
     const moodMessages = {
       happy: [
-        "Your happiness is absolutely contagious, babi! Keep shining bright ✨",
-        "The world lights up when you're happy, babs 💕",
-        "Your joy is beautiful, let it spread, bab! 🌸",
-        "So glad to see you smiling today, babi! 💗",
-        "You look like sunshine when you're happy ☀️",
-        "That smile of yours could heal bad days 💕",
-        "Keep glowing like that, it suits you ✨",
-        "Happiness looks really good on you, babi 🌸",
-        "I hope nothing steals that smile today 💗",
-        "Seeing you happy makes everything feel lighter ✨",
-        "You deserve days full of this kind of joy 💕",
-        "Your energy right now is really beautiful, babi 🌸",
-        "Stay in that good mood a little longer, please 💗",
-        "You’re literally a walking good vibe ☀️",
-        "Protect that happiness at all costs, babi ✨",
-        "You make happy look so natural 💕",
-        "That joy in you is rare and special 🌸",
-        "I hope today keeps treating you gently 💗",
-        "You’re glowing more than usual today, babi ✨",
-        "Never lose that light in you, zel 💕",
-        "Seeing you happy feels like everything is okay in the world again, babi 🌸",
-        "Your smile has this quiet way of reaching people’s hearts, babs 💗",
-        "I hope this happiness stays a little longer in your chest, bab ✨",
-        "You deserve a kind of joy that doesn’t fade easily, zel 💕",
-        "It feels peaceful just knowing you're smiling right now, babi 🌸",
-        "Your happiness feels like something soft and rare, babs 💗",
-        "I hope life keeps giving you gentle reasons to smile, bab ✨",
-        "There’s something healing about seeing you this happy, zel 💕",
-        "You don’t even realize how much your smile changes things, babi 🌸",
-        "Your joy feels like calm after a long day, babs 💗",
-        "I hope your heart remembers this feeling, bab ✨",
-        "You deserve happiness that feels safe, not temporary, zel 💕",
-        "You smiling like this makes the world feel softer, babi 🌸",
-        "I hope nothing interrupts this peaceful moment for you, babs 💗",
-        "You look like someone who finally feels okay again, bab ✨",
-        "Your happiness feels deeper than just a mood, zel 💕",
-        "It’s honestly beautiful how naturally you shine when you're happy, babi 🌸",
-        "I hope this feeling settles gently in your heart, babs 💗",
-        "You deserve happiness that stays, not just visits, bab ✨",
-        "Your smile feels like something I’d never get tired of seeing, zel 💕",
-        "It’s like your whole presence softens when you're happy, babi 🌸",
-        "I hope today becomes one of your favorite memories, babs 💗",
-        "You feel lighter when you’re happy… and it shows, bab ✨",
-        "There’s something really comforting about your joy, zel 💕",
-        "I hope you never forget how good this feels, babi 🌸",
-        "Your happiness quietly changes the atmosphere around you, babs 💗",
-        "You deserve mornings that start like this every day, bab ✨",
-        "Seeing you like this feels like a small blessing, zel 💕",
-        "I hope your heart smiles even when your face isn’t, babi 🌸",
-        "You’re the kind of happy that feels real and rare, babs 💗",
-        "Your joy makes everything feel a little less heavy, bab ✨",
-        "I hope life keeps being kind to you like this, zel 💕",
-        "You deserve a happiness that sits deeply in your soul, babi 🌸",
-        "Your smile feels like it belongs in peaceful moments, babs 💗",
-        "I hope this happiness stays with you even after today, bab ✨",
-        "You’re glowing in a way that feels almost emotional, zel 💕",
-        "There’s warmth in your happiness that’s hard to explain, babi 🌸",
-        "I hope you feel as light as you look right now, babs 💗",
-        "You deserve happiness that feels like home, bab ✨",
-        "Your joy feels like something worth protecting, zel 💕",
-        "I hope this smile reaches deeper than your thoughts, babi 🌸",
-        "You look like a moment I’d want to pause, babs 💗",
-        "Your happiness feels like quiet peace finally arriving, bab ✨",
-        "I hope you carry this feeling with you gently, zel 💕",
-        "You’re really beautiful when you're truly happy, babi 🌸"
+        "Your happiness is absolutely contagious! Keep shining bright.",
+        "The world lights up when you're happy.",
+        "Your joy is beautiful, let it spread!",
+        "So glad to see you smiling today!",
+        "You look like sunshine when you're happy.",
+        "That smile of yours could heal bad days.",
+        "Keep glowing like that, it suits you.",
+        "Happiness looks really good on you.",
+        "I hope nothing steals that smile today.",
+        "Seeing you happy makes everything feel lighter.",
+        "You deserve days full of this kind of joy.",
+        "Your energy right now is really beautiful.",
+        "Stay in that good mood a little longer, please.",
+        "You’re literally a walking good vibe.",
+        "Protect that happiness at all costs.",
+        "You make happy look so natural.",
+        "That joy in you is rare and special.",
+        "I hope today keeps treating you gently.",
+        "You’re glowing more than usual today.",
+        "Never lose that light in you.",
+        "Seeing you happy feels like everything is okay in the world again.",
+        "Your smile has this quiet way of reaching people’s hearts.",
+        "I hope this happiness stays a little longer in your chest.",
+        "You deserve a kind of joy that doesn’t fade easily.",
+        "It feels peaceful just knowing you're smiling right now.",
+        "Your happiness feels like something soft and rare.",
+        "I hope life keeps giving you gentle reasons to smile.",
+        "There’s something healing about seeing you this happy.",
+        "You don’t even realize how much your smile changes things.",
+        "Your joy feels like calm after a long day.",
+        "I hope your heart remembers this feeling.",
+        "You deserve happiness that feels safe, not temporary.",
+        "You smiling like this makes the world feel softer.",
+        "I hope nothing interrupts this peaceful moment for you.",
+        "You look like someone who finally feels okay again.",
+        "Your happiness feels deeper than just a mood.",
+        "It’s honestly beautiful how naturally you shine when you're happy.",
+        "I hope this feeling settles gently in your heart.",
+        "You deserve happiness that stays, not just visits.",
+        "Your smile feels like something I’d never get tired of seeing.",
+        "It’s like your whole presence softens when you're happy.",
+        "I hope today becomes one of your favorite memories.",
+        "You feel lighter when you’re happy… and it shows.",
+        "There’s something really comforting about your joy.",
+        "I hope you never forget how good this feels.",
+        "Your happiness quietly changes the atmosphere around you.",
+        "You deserve mornings that start like this every day.",
+        "Seeing you like this feels like a small blessing.",
+        "I hope your heart smiles even when your face isn’t.",
+        "You’re the kind of happy that feels real and rare.",
+        "Your joy makes everything feel a little less heavy.",
+        "I hope life keeps being kind to you like this.",
+        "You deserve a happiness that sits deeply in your soul.",
+        "Your smile feels like it belongs in peaceful moments.",
+        "I hope this happiness stays with you even after today.",
+        "You’re glowing in a way that feels almost emotional.",
+        "There’s warmth in your happiness that’s hard to explain.",
+        "I hope you feel as light as you look right now.",
+        "You deserve happiness that feels like home.",
+        "Your joy feels like something worth protecting.",
+        "I hope this smile reaches deeper than your thoughts.",
+        "You look like a moment I’d want to pause.",
+        "Your happiness feels like quiet peace finally arriving.",
+        "I hope you carry this feeling with you gently.",
+        "You’re really beautiful when you're truly happy."
       ],
 
       sad: [
-        "It's okay to feel sad sometimes, babi. You're not alone 💕",
-        "Even on hard days, you're still wonderful, babs 🌸",
-        "Take your time, bab. Healing happens at its own pace 💗",
-        "Sending you the gentlest hug right now, babi 🤗",
-        "I’m here, even if things feel heavy 💕",
-        "You don’t have to carry everything alone 🌸",
-        "It’s alright to slow down today, babi 💗",
-        "This feeling won’t stay forever, I promise 💕",
-        "You’re still loved even on quiet days 🌸",
-        "I wish I could take a bit of that weight off you 💗",
-        "Be kind to yourself right now, babi 💕",
-        "You’re doing better than you think 🌸",
-        "It’s okay not to be okay today 💗",
-        "I’m not going anywhere, babi 💕",
-        "You matter even on your hardest days 🌸",
-        "Let yourself breathe a little 💗",
-        "This moment doesn’t define you 💕",
-        "I hope tomorrow feels lighter for you 🌸",
-        "You’re still deeply cared for, babi 💗",
-        "Take things one soft step at a time, zel 💕",
-        "It’s okay if today feels heavier than usual, babi 🌧️",
-        "You don’t need to explain your sadness to anyone, babs 💕",
-        "I hope you’re being gentle with yourself right now, bab 🌸",
-        "You’re allowed to pause and just exist, zel 💗",
-        "Even storms inside you will eventually calm down, bab 💕",
-        "I’m sitting with you in this feeling, even quietly, babi 🌸",
-        "You’re not a burden for feeling this way, babs 💗",
-        "It’s okay to not have answers right now, bab 💕",
-        "You’re still worthy, even in this moment, zel 🌸",
-        "I hope you don’t forget how strong you’ve been, babi 💗",
-        "You’re allowed to rest emotionally too, babs 💕",
-        "Nothing about this changes how valuable you are, bab 🌸",
-        "I hope you treat yourself softly today, zel 💗",
-        "You’re not lost, just tired right now, bab 💕",
-        "It’s okay to feel like everything is a bit too much, babi 🌸",
-        "You don’t have to rush your healing, babs 💗",
-        "Even broken moments still pass, bab 💕",
-        "You’re still you, even on days like this, zel 🌸",
-        "I hope you can be a little kinder to your thoughts, babi 💗",
-        "You don’t need to pretend you're okay for me, babs 💕",
-        "It’s safe to feel what you're feeling right now, bab 🌸",
-        "I hope your heart gets some quiet soon, zel 💗",
-        "You’re still deserving of love in this state, bab 💕",
-        "Even if it hurts now, it won’t stay this way, babi 🌸",
-        "I hope you let yourself slow down completely, babs 💗",
-        "You’re not alone in this moment, bab 💕",
-        "I wish I could just sit beside you right now, zel 🌸",
-        "You’re allowed to feel everything, no filtering, babi 💗",
-        "This sadness doesn’t define your whole story, babs 💕",
-        "You are still whole, even if you don’t feel like it, bab 🌸",
-        "I hope you remember you’ve survived worse, zel 💗",
-        "It’s okay if today is just about getting through it, bab 💕",
-        "You don’t need to fix everything today, babi 🌸",
-        "I hope your heart feels less heavy soon, babs 💗",
-        "You’re still important, even in silence, bab 💕",
-        "Let yourself be human right now, zel 🌸",
-        "I hope you’re being patient with yourself, babi 💗",
-        "You are still deeply cared for, even here, babs 💕",
-        "It’s okay if you just want quiet right now, bab 🌸",
-        "I’m not disappointed in you, ever, zel 💗",
-        "You’re doing your best, even if it doesn’t feel like it, bab 💕",
-        "I hope you feel a little less alone reading this, babi 🌸",
-        "You’re still enough, even in this state, babs 💗",
-        "It’s okay to let the world wait for a while, bab 💕",
-        "I hope your heart gets softer moments soon, zel 🌸"
+        "It's okay to feel sad sometimes. You're not alone.",
+        "Even on hard days, you're still wonderful.",
+        "Take your time. Healing happens at its own pace.",
+        "Sending you the gentlest hug right now.",
+        "I’m here, even if things feel heavy.",
+        "You don’t have to carry everything alone.",
+        "It’s alright to slow down today.",
+        "This feeling won’t stay forever, I promise.",
+        "You’re still loved even on quiet days.",
+        "I wish I could take a bit of that weight off you.",
+        "Be kind to yourself right now.",
+        "You’re doing better than you think.",
+        "It’s okay not to be okay today.",
+        "I’m not going anywhere.",
+        "You matter even on your hardest days.",
+        "Let yourself breathe a little.",
+        "This moment doesn’t define you.",
+        "I hope tomorrow feels lighter for you.",
+        "You’re still deeply cared for.",
+        "Take things one soft step at a time.",
+        "It’s okay if today feels heavier than usual.",
+        "You don’t need to explain your sadness to anyone.",
+        "I hope you’re being gentle with yourself right now.",
+        "You’re allowed to pause and just exist.",
+        "Even storms inside you will eventually calm down.",
+        "I’m sitting with you in this feeling, even quietly.",
+        "You’re not a burden for feeling this way.",
+        "It’s okay to not have answers right now.",
+        "You’re still worthy, even in this moment.",
+        "I hope you don’t forget how strong you’ve been.",
+        "You’re allowed to rest emotionally too.",
+        "Nothing about this changes how valuable you are.",
+        "I hope you treat yourself softly today.",
+        "You’re not lost, just tired right now.",
+        "It’s okay to feel like everything is a bit too much.",
+        "You don’t have to rush your healing.",
+        "Even broken moments still pass.",
+        "You’re still you, even on days like this.",
+        "I hope you can be a little kinder to your thoughts.",
+        "You don’t need to pretend you're okay for me.",
+        "It’s safe to feel what you're feeling right now.",
+        "I hope your heart gets some quiet soon.",
+        "You’re still deserving of love in this state.",
+        "Even if it hurts now, it won’t stay this way.",
+        "I hope you let yourself slow down completely.",
+        "You’re not alone in this moment.",
+        "I wish I could just sit beside you right now.",
+        "You’re allowed to feel everything, no filtering.",
+        "This sadness doesn’t define your whole story.",
+        "You are still whole, even if you don’t feel like it.",
+        "I hope you remember you’ve survived worse.",
+        "It’s okay if today is just about getting through it.",
+        "You don’t need to fix everything today.",
+        "I hope your heart feels less heavy soon.",
+        "You’re still important, even in silence.",
+        "Let yourself be human right now.",
+        "I hope you’re being patient with yourself.",
+        "You are still deeply cared for, even here.",
+        "It’s okay if you just want quiet right now.",
+        "I’m not disappointed in you, ever.",
+        "You’re doing your best, even if it doesn’t feel like it.",
+        "I hope you feel a little less alone reading this.",
+        "You’re still enough, even in this state.",
+        "It’s okay to let the world wait for a while.",
+        "I hope your heart gets softer moments soon."
       ],
 
       tired: [
-        "Rest is not lazy, babi. You've earned it 💕",
-        "Let yourself recharge, babs. You do so much 🌸",
-        "Even stars need to rest before they shine again, bab ✨",
-        "Be gentle with yourself today, babi 💗",
-        "You’ve been pushing hard, slow down a bit 💕",
-        "It’s okay to pause and do nothing 🌸",
-        "Your body is asking for rest, listen to it 💗",
-        "You don’t always have to be productive, babi ✨",
-        "Resting doesn’t mean falling behind 💕",
-        "You deserve slow and quiet moments 🌸",
-        "Take a break, you’ve earned it more than you think 💗",
-        "Even your best needs recovery time 💕",
-        "It’s okay to just exist today 🌸",
-        "You’re allowed to rest without guilt 💗",
-        "Your energy matters too, babi ✨",
-        "Sleep if you need to, I’ll wait 💕",
-        "Don’t force yourself too hard today 🌸",
-        "You’ve done enough already 💗",
-        "Soft days are still important days 💕",
-        "Recharge slowly, I’ll be here, zel 🌸",
-        "You don’t need to prove anything by overworking yourself, bab 💕",
-        "It’s okay to slow down without feeling guilty, babi 🌸",
-        "Your exhaustion is valid, babs 💗",
-        "You’re allowed to take a real break, not just a short pause, bab 💕",
-        "Even your mind deserves rest right now, zel 🌸",
-        "You can stop for a while, the world will still be there, babi 💗",
-        "I hope you’re not being too hard on yourself, babs 💕",
-        "It’s okay if you’re not at full energy today, bab 🌸",
-        "You’ve been carrying a lot more than you realize, zel 💗",
-        "Rest is part of progress too, bab 💕",
-        "You don’t always have to push through everything, babi 🌸",
-        "It’s safe to slow your pace today, babs 💗",
-        "You deserve rest without conditions, bab 💕",
-        "I hope you let yourself breathe fully right now, zel 🌸",
-        "You’re not falling behind by resting, babi 💗",
-        "Your body knows when it needs a pause, babs 💕",
-        "You’ve been strong long enough, now rest, bab 🌸",
-        "It’s okay if today is just about recovery, zel 💗",
-        "You don’t have to earn rest, you already deserve it, bab 💕",
-        "Even your thoughts deserve a quiet moment, babi 🌸",
-        "You’re allowed to be tired without explanation, babs 💗",
-        "I hope you’re giving yourself permission to slow down, bab 💕",
-        "You’re doing enough just by existing today, zel 🌸",
-        "Let the world wait for you a little, babi 💗",
-        "You don’t have to respond to everything right now, babs 💕",
-        "Your rest is just as important as your effort, bab 🌸",
-        "You’re not weak for feeling tired, zel 💗",
-        "I hope you’re being extra soft with yourself today, bab 💕",
-        "It’s okay to do absolutely nothing for a while, babi 🌸",
-        "You’ve been holding so much, it’s okay to release it, babs 💗",
-        "I hope your body feels lighter soon, bab 💕",
-        "You deserve a slow and peaceful reset, zel 🌸",
-        "Even resting you is still you doing your best, babi 💗",
-        "You’re allowed to pause the pressure, babs 💕",
-        "I hope you’re not ignoring your tiredness, bab 🌸",
-        "You don’t have to be available for everything, zel 💗",
-        "Your energy is precious, protect it, bab 💕",
-        "You deserve rest that actually feels restful, babi 🌸",
-        "It’s okay if today is just quiet recovery, babs 💗",
-        "You’re still enough even when you’re resting, bab 💕",
-        "I hope you let yourself fully unplug, zel 🌸",
-        "You don’t need to rush your recovery, babi 💗",
-        "Rest slowly, I’m right here with you, bab 💕"
+        "Rest is not lazy. You've earned it.",
+        "Let yourself recharge. You do so much.",
+        "Even stars need to rest before they shine again.",
+        "Be gentle with yourself today.",
+        "You’ve been pushing hard, slow down a bit.",
+        "It’s okay to pause and do nothing.",
+        "Your body is asking for rest, listen to it.",
+        "You don’t always have to be productive.",
+        "Resting doesn’t mean falling behind.",
+        "You deserve slow and quiet moments.",
+        "Take a break, you’ve earned it more than you think.",
+        "Even your best needs recovery time.",
+        "It’s okay to just exist today.",
+        "You’re allowed to rest without guilt.",
+        "Your energy matters too.",
+        "Sleep if you need to, I’ll wait.",
+        "Don’t force yourself too hard today.",
+        "You’ve done enough already.",
+        "Soft days are still important days.",
+        "Recharge slowly, I’ll be here.",
+        "You don’t need to prove anything by overworking yourself.",
+        "It’s okay to slow down without feeling guilty.",
+        "Your exhaustion is valid.",
+        "You’re allowed to take a real break, not just a short pause.",
+        "Even your mind deserves rest right now.",
+        "You can stop for a while, the world will still be there.",
+        "I hope you’re not being too hard on yourself.",
+        "It’s okay if you’re not at full energy today.",
+        "You’ve been carrying a lot more than you realize.",
+        "Rest is part of progress too.",
+        "You don’t always have to push through everything.",
+        "It’s safe to slow your pace today.",
+        "You deserve rest without conditions.",
+        "I hope you let yourself breathe fully right now.",
+        "You’re not falling behind by resting.",
+        "Your body knows when it needs a pause.",
+        "You’ve been strong long enough, now rest.",
+        "It’s okay if today is just about recovery.",
+        "You don’t have to earn rest, you already deserve it.",
+        "Even your thoughts deserve a quiet moment.",
+        "You’re allowed to be tired without explanation.",
+        "I hope you’re giving yourself permission to slow down.",
+        "You’re doing enough just by existing today.",
+        "Let the world wait for you a little.",
+        "You don’t have to respond to everything right now.",
+        "Your rest is just as important as your effort.",
+        "You’re not weak for feeling tired.",
+        "I hope you’re being extra soft with yourself today.",
+        "It’s okay to do absolutely nothing for a while.",
+        "You’ve been holding so much, it’s okay to release it.",
+        "I hope your body feels lighter soon.",
+        "You deserve a slow and peaceful reset.",
+        "Even resting you is still you doing your best.",
+        "You’re allowed to pause the pressure.",
+        "I hope you’re not ignoring your tiredness.",
+        "You don’t have to be available for everything.",
+        "Your energy is precious, protect it.",
+        "You deserve rest that actually feels restful.",
+        "It’s okay if today is just quiet recovery.",
+        "You’re still enough even when you’re resting.",
+        "I hope you let yourself fully unplug.",
+        "You don’t need to rush your recovery.",
+        "Rest slowly, I’m right here with you."
       ],
 
       loved: [
-        "You are so incredibly loved, babi, more than you know 💕",
-        "You deserve all the love in the world, babs 🌸",
-        "Your heart is beautiful and worthy of everything, bab 💗",
-        "You're someone's favorite person, always remember that, babi ✨",
-        "You’re cared for more than you realize 💕",
-        "Even when you don’t feel it, you are loved 🌸",
-        "You matter deeply, babi 💗",
-        "There’s softness in the way people care for you ✨",
-        "You are important to more people than you think 💕",
-        "You deserve genuine love, always 🌸",
-        "You’re not alone in this world, babi 💗",
-        "You’re valued just as you are ✨",
-        "Someone out there is grateful for you 💕",
-        "You bring comfort to people without knowing 🌸",
-        "You are a blessing in quiet ways 💗",
-        "You are loved even in silence ✨",
-        "You deserve to be chosen every day 💕",
-        "You’re deeply appreciated, babi 🌸",
-        "You’re more special than you realize 💗",
-        "Love looks good on you 💕",
-        "You are loved in ways you don’t always see, but they are real 🌸",
-        "There’s a quiet place in someone’s heart where you matter deeply 💕",
-        "You don’t have to earn love, you already deserve it 💗",
-        "Even on your silent days, you are still loved ✨",
-        "You are the kind of person people are quietly thankful for 🌸",
-        "Some hearts are softer because you exist in their life 💕",
-        "You are remembered in good thoughts more than you know 💗",
-        "You don’t realize how much light you bring into people’s lives ✨",
-        "You are held in more hearts than you can count 🌸",
-        "Even your presence alone means something to someone 💕",
-        "You are not invisible to the people who truly care 💗",
-        "You are loved in the simplest, most honest ways ✨",
-        "You matter even in moments when you feel unimportant 🌸",
-        "There are people who feel better just because you exist 💕",
-        "You are quietly cherished more than you think 💗",
-        "Your existence makes certain lives softer ✨",
-        "You are loved without needing to be anything else 🌸",
-        "Even your imperfections are gently accepted 💕",
-        "You are someone’s comfort without realizing it 💗",
-        "You are not hard to love — you are already loved ✨",
-        "There’s a gentle kind of love that follows you 🌸",
-        "You are held in quiet prayers and soft thoughts 💕",
-        "You are more emotionally important to others than you think 💗",
-        "You are loved in ways that don’t always get spoken ✨",
-        "You make life a little warmer for someone 🌸",
-        "You are appreciated in moments you’ll never notice 💕",
-        "Even when you doubt yourself, you are still loved 💗",
-        "You are not forgotten by the hearts that care ✨",
-        "You are the reason someone smiles without telling you 🌸",
-        "You are deeply rooted in someone’s kindness 💕",
-        "You are loved more consistently than you feel 💗",
-        "You are part of someone’s peace ✨",
-        "You are someone’s quiet happiness 🌸",
-        "You are loved in steady, unspoken ways 💕",
-        "You are enough to be loved fully 💗",
-        "You are not too much, not too little — just right ✨",
-        "You are loved even when life feels loud 🌸",
-        "You are gently held in more hearts than you know 💕",
-        "You are someone’s soft spot 💗",
-        "You are loved in ways that stay, not fade ✨",
-        "You are worth staying for 🌸",
-        "You are loved even in your ordinary moments 💕",
-        "You are quietly irreplaceable 💗",
-        "You are loved beyond what words can carry ✨",
-        "You are a safe thought in someone’s mind 🌸",
-        "You are deeply, consistently cared for 💕",
-        "You are more loved than your loneliness tells you 💗"
+        "You are so incredibly loved, more than you know.",
+        "You deserve all the love in the world.",
+        "Your heart is beautiful and worthy of everything.",
+        "You're someone's favorite person, always remember that.",
+        "You’re cared for more than you realize.",
+        "Even when you don’t feel it, you are loved.",
+        "You matter deeply.",
+        "There’s softness in the way people care for you.",
+        "You are important to more people than you think.",
+        "You deserve genuine love, always.",
+        "You’re not alone in this world.",
+        "You’re valued just as you are.",
+        "Someone out there is grateful for you.",
+        "You bring comfort to people without knowing.",
+        "You are a blessing in quiet ways.",
+        "You are loved even in silence.",
+        "You deserve to be chosen every day.",
+        "You’re deeply appreciated.",
+        "You’re more special than you realize.",
+        "Love looks good on you.",
+        "You are loved in ways you don’t always see, but they are real.",
+        "There’s a quiet place in someone’s heart where you matter deeply.",
+        "You don’t have to earn love, you already deserve it.",
+        "Even on your silent days, you are still loved.",
+        "You are the kind of person people are quietly thankful for.",
+        "Some hearts are softer because you exist in their life.",
+        "You are remembered in good thoughts more than you know.",
+        "You don’t realize how much light you bring into people’s lives.",
+        "You are held in more hearts than you can count.",
+        "Even your presence alone means something to someone.",
+        "You are not invisible to the people who truly care.",
+        "You are loved in the simplest, most honest ways.",
+        "You matter even in moments when you feel unimportant.",
+        "There are people who feel better just because you exist.",
+        "You are quietly cherished more than you think.",
+        "Your existence makes certain lives softer.",
+        "You are loved without needing to be anything else.",
+        "Even your imperfections are gently accepted.",
+        "You are someone’s comfort without realizing it.",
+        "You are not hard to love — you are already loved.",
+        "There’s a gentle kind of love that follows you.",
+        "You are held in quiet prayers and soft thoughts.",
+        "You are more emotionally important to others than you think.",
+        "You are loved in ways that don’t always get spoken.",
+        "You make life a little warmer for someone.",
+        "You are appreciated in moments you’ll never notice.",
+        "Even when you doubt yourself, you are still loved.",
+        "You are not forgotten by the hearts that care.",
+        "You are the reason someone smiles without telling you.",
+        "You are deeply rooted in someone’s kindness.",
+        "You are loved more consistently than you feel.",
+        "You are part of someone’s peace.",
+        "You are someone’s quiet happiness.",
+        "You are loved in steady, unspoken ways.",
+        "You are enough to be loved fully.",
+        "You are not too much, not too little — just right.",
+        "You are loved even when life feels loud.",
+        "You are gently held in more hearts than you know.",
+        "You are someone’s soft spot.",
+        "You are loved in ways that stay, not fade.",
+        "You are worth staying for.",
+        "You are loved even in your ordinary moments.",
+        "You are quietly irreplaceable.",
+        "You are loved beyond what words can carry.",
+        "You are a safe thought in someone’s mind.",
+        "You are deeply, consistently cared for.",
+        "You are more loved than your loneliness tells you."
       ],
 
       excited: [
-        "Your excitement is magical, babi! Chase those dreams 💕",
-        "This energy is amazing, babs! Go get 'em! 🌸",
-        "The world is ready for your spark, bab ✨",
-        "Your enthusiasm is absolutely beautiful, babi 💗",
-        "I love seeing you this excited 💕",
-        "That energy is honestly inspiring 🌸",
-        "You’re unstoppable when you’re like this ✨",
-        "Keep that fire going, babi 💗",
-        "Something good is definitely coming your way 💕",
-        "Your hype is contagious in the best way 🌸",
-        "I hope everything goes your way today ✨",
-        "You were made for moments like this 💗",
-        "Go chase it, I’m rooting for you 💕",
-        "You’re glowing with ambition right now 🌸",
-        "This is your moment, babi ✨",
-        "I can feel your energy through the screen 💗",
-        "Keep going, don’t lose that spark 💕",
-        "You’re built for big things 🌸",
-        "Let that excitement lead you forward 💗",
-        "Whatever has you this excited, I hope it turns out even better than you imagined, zel 💕",
-        "I love how your whole face lights up when you're excited, babi 🌸",
-        "Tell me everything about it later, okay, babs? 💗",
-        "You deserve every good thing that's on its way to you, bab ✨",
-        "Seeing you this excited makes me excited too, zel 💕",
-        "Hold on to this feeling, it looks so good on you, babi 🌸",
-        "I hope today is even better than you're picturing, babs 💗",
-        "Your excitement makes ordinary days feel like something to celebrate, bab ✨",
-        "Go for it, I'll be cheering the loudest, zel 💕",
-        "You've waited for this, so enjoy every second of it, babi 🌸",
-        "That sparkle in your eyes right now is my favorite, babs 💗",
-        "I hope this is the start of something really good for you, bab ✨",
-        "You light up everything around you when you're like this, zel 💕",
-        "Nothing is cuter than you being excited about something, babi 🌸",
-        "I'm so proud of you for chasing what makes you feel alive, babs 💗",
-        "Big things are coming, and you're ready for them, bab ✨",
-        "Don't let anyone make this moment smaller, zel 💕",
-        "Your happy energy could power the whole city right now, babi 🌸",
-        "I hope you get exactly what you're hoping for, babs 💗",
-        "Enjoy the butterflies, they mean something good is coming, bab ✨",
-        "You look like someone with a really good story to tell, zel 💕",
-        "Whatever it is, you've got this, babi 🌸",
-        "I can't wait to hear how it goes, babs 💗",
-        "Stay this excited about life, it suits you so much, bab ✨",
-        "The best part of your excitement is how real it is, zel 💕",
-        "Jump, dance, squeal, do whatever your heart wants right now, babi 🌸",
-        "You make looking forward to things look so beautiful, babs 💗",
-        "I hope today gives you a memory you'll keep for a long time, bab ✨",
-        "This energy of yours is going to take you so far, zel 💕",
-        "Something wonderful is about to happen, I can feel it too, babi 🌸",
-        "You've worked for this moment, so let yourself enjoy it, babs 💗",
-        "I'm on your side for every dream you're chasing, bab ✨",
-        "Keep that smile ready, good things are lining up for you, zel 💕",
-        "Your joy right now is loud in the best way, babi 🌸",
-        "I hope the excitement stays long after today, babs 💗",
-        "Watching you look forward to something is my favorite view, bab ✨",
-        "Don't hold back, be as excited as you want, zel 💕",
-        "You're about to make today a really good one, babi 🌸",
-        "Dream as big as you like, I believe in all of it, babs 💗",
-        "The way you get excited over little things is so precious, bab ✨",
-        "I hope everything lines up perfectly for you, zel 💕",
-        "Take lots of pictures, you'll want to remember this, babi 🌸",
-        "You're shining so brightly right now, babs 💗",
-        "Whatever happens next, I'm happy that you're happy, bab ✨",
-        "Go and enjoy it fully, you deserve this, zel 💕"
+        "Your excitement is magical! Chase those dreams.",
+        "This energy is amazing! Go get 'em!",
+        "The world is ready for your spark.",
+        "Your enthusiasm is absolutely beautiful.",
+        "I love seeing you this excited.",
+        "That energy is honestly inspiring.",
+        "You’re unstoppable when you’re like this.",
+        "Keep that fire going.",
+        "Something good is definitely coming your way.",
+        "Your hype is contagious in the best way.",
+        "I hope everything goes your way today.",
+        "You were made for moments like this.",
+        "Go chase it, I’m rooting for you.",
+        "You’re glowing with ambition right now.",
+        "This is your moment.",
+        "I can feel your energy through the screen.",
+        "Keep going, don’t lose that spark.",
+        "You’re built for big things.",
+        "Let that excitement lead you forward.",
+        "Whatever has you this excited, I hope it turns out even better than you imagined.",
+        "I love how your whole face lights up when you're excited.",
+        "Tell me everything about it later, okay?",
+        "You deserve every good thing that's on its way to you.",
+        "Seeing you this excited makes me excited too.",
+        "Hold on to this feeling, it looks so good on you.",
+        "I hope today is even better than you're picturing.",
+        "Your excitement makes ordinary days feel like something to celebrate.",
+        "Go for it, I'll be cheering the loudest.",
+        "You've waited for this, so enjoy every second of it.",
+        "That sparkle in your eyes right now is my favorite.",
+        "I hope this is the start of something really good for you.",
+        "You light up everything around you when you're like this.",
+        "Nothing is cuter than you being excited about something.",
+        "I'm so proud of you for chasing what makes you feel alive.",
+        "Big things are coming, and you're ready for them.",
+        "Don't let anyone make this moment smaller.",
+        "Your happy energy could power the whole city right now.",
+        "I hope you get exactly what you're hoping for.",
+        "Enjoy the butterflies, they mean something good is coming.",
+        "You look like someone with a really good story to tell.",
+        "Whatever it is, you've got this.",
+        "I can't wait to hear how it goes.",
+        "Stay this excited about life, it suits you so much.",
+        "The best part of your excitement is how real it is.",
+        "Jump, dance, squeal, do whatever your heart wants right now.",
+        "You make looking forward to things look so beautiful.",
+        "I hope today gives you a memory you'll keep for a long time.",
+        "This energy of yours is going to take you so far.",
+        "Something wonderful is about to happen, I can feel it too.",
+        "You've worked for this moment, so let yourself enjoy it.",
+        "I'm on your side for every dream you're chasing.",
+        "Keep that smile ready, good things are lining up for you.",
+        "Your joy right now is loud in the best way.",
+        "I hope the excitement stays long after today.",
+        "Watching you look forward to something is my favorite view.",
+        "Don't hold back, be as excited as you want.",
+        "You're about to make today a really good one.",
+        "Dream as big as you like, I believe in all of it.",
+        "The way you get excited over little things is so precious.",
+        "I hope everything lines up perfectly for you.",
+        "Take lots of pictures, you'll want to remember this.",
+        "You're shining so brightly right now.",
+        "Whatever happens next, I'm happy that you're happy.",
+        "Go and enjoy it fully, you deserve this."
       ]
     };
 
     const compliments = [
-      "Your smile has this way of lighting up a room, you know, babi? 💕",
-      "There's something so peaceful about your presence, babs 🌸",
-      "You have this quiet strength that's truly inspiring, bab ✨",
-      "The way you see the world is beautiful, never lose that, babi 💗",
-      "You deserve all the gentle moments life has to offer, babs 🌷",
-      "Your kindness radiates in ways you might not even notice, bab 💕",
-      "Simply being you is enough, babi, and that's wonderful ✨",
-      "You bring a special kind of warmth wherever you go, babs 🌸",
-      "The world is better with you in it, bab 💗",
-      "Your grace and elegance are truly captivating, babi ✨",
-      "You have this calm energy that makes things feel easier 💕",
-      "It’s honestly comforting just talking to you, bab 🌸",
-      "There’s something really genuine about you that stands out ✨",
-      "You make ordinary moments feel special, babi 💗",
-      "You have a soft charm that’s hard to ignore 💕",
-      "The way you think is really refreshing, babs 🌸",
-      "You carry yourself in such a natural, beautiful way ✨",
-      "You’re the kind of person people feel safe around 💗",
-      "You don’t even try, but you leave a good impression everywhere 💕",
-      "There’s a quiet beauty in how you express yourself 🌸",
-      "You make kindness look effortless, babi ✨",
-      "You’ve got this soothing vibe that people notice instantly 💕",
-      "You’re more thoughtful than you probably realize 🌸",
-      "You have a way of making conversations feel easy 💗",
-      "Your energy feels really genuine, and that’s rare ✨",
-      "You stand out without even trying, babi 💕",
-      "There’s something really soft and comforting about you 🌸",
-      "You make people feel understood, even in small ways 💗",
-      "You’ve got a naturally warm personality ✨",
-      "You’re honestly one of those people who just feel “good” to be around, zel 💕",
-      "You have a way of making someone feel at ease without even trying, babi 🌸",
-      "There’s something in your presence that feels quietly healing, babs 💗",
-      "You don’t just exist in a room, you soften it, bab ✨",
-      "You make people feel a little less heavy just by being there, zel 💕",
-      "You have this rare ability to feel both gentle and strong at the same time, babi 🌸",
-      "Talking to you feels like a pause from all the noise, babs 💗",
-      "You carry a kind of peace that people don’t forget easily, bab ✨",
-      "There’s a depth in you that shows even in small moments, zel 💕",
-      "You make sincerity feel effortless, babi 🌸",
-      "You have a presence that lingers in a good way, babs 💗",
-      "You’re the kind of person who makes ordinary moments feel meaningful, bab ✨",
-      "There’s a softness in you that the world really needs more of, zel 💕",
-      "You make understanding feel easy, babi 🌸",
-      "You leave a quiet impact on people without realizing it, babs 💗",
-      "You have a calm way of making everything feel less complicated, bab ✨",
-      "There’s something really grounding about your energy, zel 💕",
-      "You make people feel seen in the smallest ways, babi 🌸",
-      "You don’t force anything, yet you’re naturally memorable, babs 💗",
-      "You feel like comfort in human form sometimes, bab ✨",
-      "You have a gentle kind of strength that’s really rare, zel 💕",
-      "You make conversations feel safe without even trying, babi 🌸",
-      "There’s a quiet beauty in how you exist, babs 💗",
-      "You’re the kind of person people feel grateful to know, bab ✨",
-      "You make warmth feel like a personality trait, zel 💕",
-      "You have a presence that feels softly unforgettable, babi 🌸",
-      "You make people feel a little more understood just by listening, babs 💗",
-      "There’s something really pure in the way you carry yourself, bab ✨",
-      "You don’t need to try hard, you’re already enough, zel 💕",
-      "You make calm feel like something you can hold, babi 🌸",
-      "You feel like a safe moment in a busy world, babs 💗"
+      "Your smile has this way of lighting up a room, you know?",
+      "There's something so peaceful about your presence.",
+      "You have this quiet strength that's truly inspiring.",
+      "The way you see the world is beautiful, never lose that.",
+      "You deserve all the gentle moments life has to offer.",
+      "Your kindness radiates in ways you might not even notice.",
+      "Simply being you is enough, and that's wonderful.",
+      "You bring a special kind of warmth wherever you go.",
+      "The world is better with you in it.",
+      "Your grace and elegance are truly captivating.",
+      "You have this calm energy that makes things feel easier.",
+      "It’s honestly comforting just talking to you.",
+      "There’s something really genuine about you that stands out.",
+      "You make ordinary moments feel special.",
+      "You have a soft charm that’s hard to ignore.",
+      "The way you think is really refreshing.",
+      "You carry yourself in such a natural, beautiful way.",
+      "You’re the kind of person people feel safe around.",
+      "You don’t even try, but you leave a good impression everywhere.",
+      "There’s a quiet beauty in how you express yourself.",
+      "You make kindness look effortless.",
+      "You’ve got this soothing vibe that people notice instantly.",
+      "You’re more thoughtful than you probably realize.",
+      "You have a way of making conversations feel easy.",
+      "Your energy feels really genuine, and that’s rare.",
+      "You stand out without even trying.",
+      "There’s something really soft and comforting about you.",
+      "You make people feel understood, even in small ways.",
+      "You’ve got a naturally warm personality.",
+      "You’re honestly one of those people who just feel “good” to be around.",
+      "You have a way of making someone feel at ease without even trying.",
+      "There’s something in your presence that feels quietly healing.",
+      "You don’t just exist in a room, you soften it.",
+      "You make people feel a little less heavy just by being there.",
+      "You have this rare ability to feel both gentle and strong at the same time.",
+      "Talking to you feels like a pause from all the noise.",
+      "You carry a kind of peace that people don’t forget easily.",
+      "There’s a depth in you that shows even in small moments.",
+      "You make sincerity feel effortless.",
+      "You have a presence that lingers in a good way.",
+      "You’re the kind of person who makes ordinary moments feel meaningful.",
+      "There’s a softness in you that the world really needs more of.",
+      "You make understanding feel easy.",
+      "You leave a quiet impact on people without realizing it.",
+      "You have a calm way of making everything feel less complicated.",
+      "There’s something really grounding about your energy.",
+      "You make people feel seen in the smallest ways.",
+      "You don’t force anything, yet you’re naturally memorable.",
+      "You feel like comfort in human form sometimes.",
+      "You have a gentle kind of strength that’s really rare.",
+      "You make conversations feel safe without even trying.",
+      "There’s a quiet beauty in how you exist.",
+      "You’re the kind of person people feel grateful to know.",
+      "You make warmth feel like a personality trait.",
+      "You have a presence that feels softly unforgettable.",
+      "You make people feel a little more understood just by listening.",
+      "There’s something really pure in the way you carry yourself.",
+      "You don’t need to try hard, you’re already enough.",
+      "You make calm feel like something you can hold.",
+      "You feel like a safe moment in a busy world."
+    ];
+
+    const hugMessages = [
+      "Sending you the warmest virtual hug.",
+      "You're wrapped in love right now.",
+      "A gentle hug from across the screen.",
+      "Consider yourself hugged, beautiful soul.",
+      "Tight virtual hug for you, take it slowly.",
+      "You're safe in this hug.",
+      "Holding you gently right now.",
+      "Soft hug coming your way.",
+      "I hope this hug makes your day lighter.",
+      "Just a little reminder you're cared for.",
+      "Hugging you through the screen.",
+      "You don't have to face things alone.",
+      "A calm, quiet hug just for you.",
+      "I'm sending comfort, not just a hug.",
+      "Let this hug stay with you for a while.",
+      "You're being hugged extra gently today.",
+      "Warm thoughts wrapped around you.",
+      "If hugs could fix things, this one would try.",
+      "Soft support in hug form for you.",
+      "You're not alone in this moment.",
+      "A long, steady hug for your heart.",
+      "Hug delivered with care and patience.",
+      "Rest in this hug for a bit.",
+      "Just breathing with you in this hug.",
+      "A quiet hug for your tired moments."
+    ];
+
+    const loveMessages = [
+      "You are so loved.",
+      "Sending you all my love.",
+      "You deserve endless love and happiness.",
+      "Your heart is precious and beautiful.",
+      "You're deeply cared for, more than you think.",
+      "I hope you feel a little more loved right now.",
+      "You matter so much.",
+      "There's so much warmth being sent your way.",
+      "You deserve love that feels safe and real.",
+      "I hope your heart feels a bit lighter today.",
+      "You are important, always.",
+      "You're not alone, even for a second.",
+      "You deserve gentle love every day.",
+      "Someone out there is really glad you exist.",
+      "You are appreciated more than you know.",
+      "You bring a lot of good into this world.",
+      "You deserve to be treated with care.",
+      "I hope love finds you in small ways today.",
+      "You are enough, just as you are.",
+      "You're quietly special in your own way.",
+      "I'm rooting for your happiness always.",
+      "You deserve peace in your heart.",
+      "You are valued, even on your silent days.",
+      "Keep this love close to you today.",
+      "You're someone worth cherishing."
     ];
 
     let currentMood = null;
@@ -945,32 +750,6 @@
     let swapTimer = null;
 
     const complimentEl = document.getElementById("compliment");
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // Typing animation (Array.from keeps emoji from being split in half mid-type)
-    function typeText(element, text, speed = 80) {
-      if (reducedMotion) {
-        element.textContent = text;
-        return;
-      }
-
-      const chars = Array.from(text);
-      const typed = document.createTextNode('');
-      const cursor = document.createElement('span');
-      cursor.className = 'cursor';
-      element.replaceChildren(typed, cursor);
-
-      let i = 0;
-      function type() {
-        if (i < chars.length) {
-          typed.data += chars[i++];
-          setTimeout(type, speed);
-        } else {
-          cursor.remove();
-        }
-      }
-      type();
-    }
 
     // Fade the current phrase out and the new one in
     function showPhrase() {
@@ -1008,137 +787,25 @@
       });
 
       showRandomFrom(moodMessages[mood]);
-
-      // Burst from the button itself (works for keyboard and touch too)
-      const rect = button.getBoundingClientRect();
-      createHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
     }
 
     document.querySelectorAll('.mood-btn').forEach(btn => {
       btn.addEventListener('click', () => selectMood(btn.dataset.mood, btn));
     });
 
-    // Send virtual hug
-    function sendVirtualHug() {
-      const hugMessages = [
-        "🤗 Sending you the warmest virtual hug, babi",
-        "🤗 You're wrapped in love right now, babs",
-        "🤗 A gentle hug from across the screen, bab",
-        "🤗 Consider yourself hugged, beautiful soul",
-        "🤗 Tight virtual hug for you, take it slowly",
-        "🤗 You're safe in this hug, babi",
-        "🤗 Holding you gently right now, babs",
-        "🤗 Soft hug coming your way ✨",
-        "🤗 I hope this hug makes your day lighter",
-        "🤗 Just a little reminder you're cared for",
-        "🤗 Hugging you through the screen, bab",
-        "🤗 You don't have to face things alone",
-        "🤗 A calm, quiet hug just for you",
-        "🤗 I'm sending comfort, not just a hug",
-        "🤗 Let this hug stay with you for a while",
-        "🤗 You're being hugged extra gently today",
-        "🤗 Warm thoughts wrapped around you, babi",
-        "🤗 If hugs could fix things, this one would try",
-        "🤗 Soft support in hug form for you",
-        "🤗 You're not alone in this moment",
-        "🤗 A long, steady hug for your heart",
-        "🤗 Hug delivered with care and patience",
-        "🤗 Rest in this hug for a bit, babi",
-        "🤗 Just breathing with you in this hug",
-        "🤗 A quiet hug for your tired moments"
-      ];
-    
-      showRandomFrom(hugMessages);
-      createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
-    }
+    function sendVirtualHug() { showRandomFrom(hugMessages); }
 
-    // Send love
-    function sendLove() {
-      const loveMessages = [
-        "💕 You are so loved, babi",
-        "💕 Sending you all my love, babs",
-        "💕 You deserve endless love and happiness, bab",
-        "💕 Your heart is precious and beautiful",
-        "💕 You're deeply cared for, more than you think",
-        "💕 I hope you feel a little more loved right now",
-        "💕 You matter so much, babi",
-        "💕 There's so much warmth being sent your way",
-        "💕 You deserve love that feels safe and real",
-        "💕 I hope your heart feels a bit lighter today",
-        "💕 You are important, always",
-        "💕 You're not alone, even for a second",
-        "💕 You deserve gentle love every day",
-        "💕 Someone out there is really glad you exist",
-        "💕 You are appreciated more than you know",
-        "💕 You bring a lot of good into this world",
-        "💕 You deserve to be treated with care",
-        "💕 I hope love finds you in small ways today",
-        "💕 You are enough, just as you are",
-        "💕 You're quietly special in your own way",
-        "💕 I'm rooting for your happiness always",
-        "💕 You deserve peace in your heart",
-        "💕 You are valued, even on your silent days",
-        "💕 Keep this love close to you today",
-        "💕 You're someone worth cherishing"
-      ];
-      
-      showRandomFrom(loveMessages);
+    function sendLove() { showRandomFrom(loveMessages); }
 
-      // Create multiple heart bursts
-      for (let i = 0; i < 5; i++) {
-        setTimeout(() => {
-          createHeartBurst(
-            Math.random() * window.innerWidth,
-            Math.random() * window.innerHeight
-          );
-        }, i * 200);
-      }
-    }
-
-    // Make smile
     function makeSmile() {
       showRandomFrom(currentMood ? moodMessages[currentMood] : compliments);
-      createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
     }
 
-    // Heart burst effect
-    function createHeartBurst(x, y) {
-      const burst = document.createElement('div');
-      burst.className = 'heart-burst';
-      burst.style.left = x + 'px';
-      burst.style.top = y + 'px';
-      
-      const emojis = ['💗', '🌸', '✨', '💕', '🌷', '💖', '😊', '💝'];
-      
-      for (let i = 0; i < 12; i++) {
-        const span = document.createElement('span');
-        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        
-        const angle = (i / 12) * Math.PI * 2;
-        const distance = 50 + Math.random() * 50;
-        const tx = Math.cos(angle) * distance;
-        const ty = Math.sin(angle) * distance;
-        
-        span.style.setProperty('--tx', tx + 'px');
-        span.style.setProperty('--ty', ty + 'px');
-        
-        burst.appendChild(span);
-      }
-      
-      document.body.appendChild(burst);
-      
-      setTimeout(() => {
-        burst.remove();
-      }, 1000);
-    }
-
-    // Previous phrase
     function previousPhrase() {
       currentPhraseIndex = (currentPhraseIndex - 1 + currentPhrases.length) % currentPhrases.length;
       showPhrase();
     }
 
-    // Next phrase
     function nextPhrase() {
       currentPhraseIndex = (currentPhraseIndex + 1) % currentPhrases.length;
       showPhrase();
@@ -1175,65 +842,9 @@
       if (e.target.closest('button') && navigator.vibrate) navigator.vibrate(8);
     });
 
-    // Initialize with typing animation
-    function initialize() {
-      // Load a phrase immediately
-      showRandomFrom(compliments);
-
-      setTimeout(() => {
-        typeText(document.getElementById("greeting"), greetings[Math.floor(Math.random() * greetings.length)], 100);
-      }, 500);
-      
-      setTimeout(() => {
-        typeText(document.getElementById("subtitle"), subtitles[Math.floor(Math.random() * subtitles.length)], 60);
-      }, 2000);
-    }
-
-    // Magic Sparkle Trail
-    document.addEventListener('pointermove', function(e) {
-      if (!reducedMotion && Math.random() > 0.85) { // Creates sparkles randomly as you move
-        const sparkle = document.createElement('div');
-        sparkle.className = 'sparkle';
-        const sparkleEmojis = ['✨', '⭐', '💖'];
-        sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
-        sparkle.style.left = (e.clientX - 10) + 'px';
-        sparkle.style.top = (e.clientY - 10) + 'px';
-        document.body.appendChild(sparkle);
-        
-        setTimeout(() => sparkle.remove(), 1000);
-      }
-    });
-
-    // Floating hearts generator
-    function createHeart() {
-      if (document.hidden) return; // don't pile up hearts in a background tab
-
-      const heart = document.createElement("div");
-      heart.classList.add("heart");
-      
-      const heartEmojis = ['💗', '🌸', '✨', '💕', '🌷', '💖'];
-      heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = Math.random() * 25 + 12 + "px";
-      heart.style.animationDuration = (Math.random() * 4 + 6) + "s";
-
-      // Add click handler
-      heart.addEventListener('click', (e) => {
-        createHeartBurst(e.clientX, e.clientY);
-        heart.remove();
-      });
-
-      document.body.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 10000);
-    }
-
-    // Start everything
-    initialize();
-    if (!reducedMotion) setInterval(createHeart, 500);
+    // Start
+    document.getElementById("greeting").textContent = greetings[Math.floor(Math.random() * greetings.length)];
+    showRandomFrom(compliments);
   </script>
 
 </body>

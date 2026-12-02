@@ -2,281 +2,218 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Moments 🌸</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <title>Moments</title>
+  <meta name="theme-color" content="#f4efe7" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
 
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #f4efe7;
+      --card: #fffdf9;
+      --ink: #2b2326;
+      --muted: #7b6e71;
+      --accent: #6e1f35;
+      --gold: #b89b6a;
+      --line: #e4dacb;
+      --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+      --sans: 'Helvetica Neue', Helvetica, Arial, 'Segoe UI', sans-serif;
     }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
       min-height: 100vh;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      /* Soft pink gradients matching the main page */
-      background: linear-gradient(135deg, #ffe1ec 0%, #ffc2d4 25%, #ffb3c6 50%, #ffc2d4 75%, #ffe1ec 100%);
-      background-size: 400% 400%;
-      animation: gradientShift 15s ease infinite;
-      color: #8a2b56;
+      min-height: 100dvh;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
       overflow-x: hidden;
-      position: relative;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(40px, env(safe-area-inset-bottom));
+      -webkit-tap-highlight-color: transparent;
     }
 
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
+    button { font-family: inherit; }
 
-    /* Floating background hearts */
-    .bg-heart {
-      position: fixed;
-      color: rgba(255, 77, 133, 0.3);
-      animation: floatUp 10s linear infinite;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0; }
-      20% { opacity: 0.6; }
-      80% { opacity: 0.6; }
-      100% { transform: translateY(-10vh) scale(1.2) rotate(360deg); opacity: 0; }
-    }
-
-    /* Header & Navigation */
     .header {
       text-align: center;
-      padding: 40px 20px 20px;
-      position: relative;
-      z-index: 10;
+      padding: 28px 0 8px;
+    }
+
+    .eyebrow {
+      font-size: 11.5px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
     }
 
     .header h1 {
-      font-size: 36px;
-      color: #a83c6b;
-      text-shadow: 0 2px 10px rgba(255, 77, 133, 0.2);
-      margin-bottom: 10px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(32px, 9vw, 42px);
+      line-height: 1.15;
     }
 
-    .header p {
-      font-size: 16px;
-      color: #c54d80;
-      font-style: italic;
+    .rule {
+      width: 44px;
+      height: 1px;
+      background: var(--gold);
+      margin: 20px auto 0;
     }
 
     .controls {
       display: flex;
       justify-content: center;
-      gap: 15px;
-      margin: 20px 0 40px;
-      position: relative;
-      z-index: 10;
-      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px auto 28px;
+      max-width: 440px;
     }
 
-    /* Buttons */
     .btn {
-      padding: 12px 24px;
-      border: none;
-      border-radius: 25px;
+      flex: 1;
+      min-height: 48px;
+      padding: 13px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
       cursor: pointer;
-      background: linear-gradient(135deg, rgba(255, 77, 133, 0.8), rgba(255, 126, 179, 0.8));
-      color: white;
-      font-weight: 600;
-      font-size: 15px;
-      box-shadow: 0 4px 15px rgba(255, 77, 133, 0.3);
-      transition: all 0.3s ease;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      text-transform: uppercase;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(255, 77, 133, 0.5);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
+    .btn:active { transform: scale(0.98); }
 
     .btn-secondary {
-      background: rgba(255, 255, 255, 0.5);
-      color: #a83c6b;
-      border: 2px solid rgba(255, 77, 133, 0.4);
-      box-shadow: none;
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--line);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.8);
-      box-shadow: 0 4px 15px rgba(255, 77, 133, 0.2);
-    }
+    #fileInput { display: none; }
 
-    /* Hidden file input */
-    #fileInput {
-      display: none;
-    }
-
-    /* Gallery Grid */
+    /* Gallery grid: two prints per row on phones */
     .gallery-container {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 30px;
-      padding: 20px 5%;
-      max-width: 1200px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      max-width: 1100px;
       margin: 0 auto;
-      position: relative;
-      z-index: 10;
-      padding-bottom: 60px;
     }
 
-    /* Empty state message */
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 60px 20px;
-      background: rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(10px);
-      border-radius: 20px;
-      border: 2px dashed rgba(255, 77, 133, 0.4);
-      color: #a83c6b;
+      padding: 48px 20px;
+      background: var(--card);
+      border: 1px solid var(--gold);
+      border-radius: 2px;
     }
 
     .empty-state h2 {
-      margin-bottom: 10px;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--accent);
+      margin-bottom: 8px;
     }
 
-    /* Polaroid Cards */
+    .empty-state p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    /* Framed prints */
     .polaroid {
-      background: #fff;
-      padding: 15px 15px 40px 15px;
-      border-radius: 4px;
-      box-shadow: 0 8px 25px rgba(200, 50, 100, 0.15);
-      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      background: var(--card);
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      box-shadow: 0 10px 28px rgba(43, 35, 38, 0.08);
       position: relative;
-      cursor: pointer;
-      animation: popIn 0.5s ease backwards;
-      transform: rotate(var(--tilt, 0deg));
+      animation: popIn 0.4s ease backwards;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
 
     @keyframes popIn {
-      from { opacity: 0; transform: scale(0.8) rotate(var(--tilt, 0deg)); }
-    }
-
-    /* Alternate tilting for scrapbook effect */
-    .polaroid:nth-child(even) { --tilt: 3deg; }
-    .polaroid:nth-child(odd) { --tilt: -3deg; }
-
-    .polaroid:hover {
-      transform: scale(1.05) rotate(0deg);
-      box-shadow: 0 15px 35px rgba(255, 77, 133, 0.3);
-      z-index: 20;
+      from { opacity: 0; transform: translateY(10px); }
     }
 
     .polaroid img {
       width: 100%;
-      height: 250px;
+      aspect-ratio: 1;
       object-fit: cover;
-      border-radius: 2px;
-      border: 1px solid #f0f0f0;
+      display: block;
     }
 
-    .polaroid::after {
-      content: '💕';
-      position: absolute;
-      bottom: 10px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 18px;
-      opacity: 0.7;
-    }
-
-    /* Remove button on hover */
     .remove-btn {
       position: absolute;
       top: -10px;
       right: -10px;
       width: 30px;
       height: 30px;
-      background: #ff4d85;
-      color: white;
-      border: none;
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--gold);
       border-radius: 50%;
-      font-size: 16px;
+      font-size: 17px;
+      line-height: 1;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 10px rgba(255, 77, 133, 0.4);
-      opacity: 0;
-      transition: opacity 0.2s;
     }
 
-    .polaroid:hover .remove-btn,
-    .remove-btn:focus-visible {
-      opacity: 1;
-    }
-
-    /* Touch screens have no hover, so keep the remove button visible */
-    @media (hover: none) {
-      .remove-btn { opacity: 1; }
-    }
-
-    /* Phones: two polaroids per row instead of one huge one */
-    @media (max-width: 480px) {
-      .controls {
-        margin: 16px 0 24px;
-        padding: 0 16px;
-      }
-
-      .btn {
-        min-height: 46px;
-        flex: 1;
-      }
-
+    @media (min-width: 700px) {
       .gallery-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px 14px;
-        padding: 10px 18px 60px;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 24px;
       }
 
-      .polaroid {
-        padding: 8px 8px 30px;
-      }
+      .polaroid { padding: 12px; }
 
-      .polaroid img {
-        height: auto;
-        aspect-ratio: 1;
-        display: block;
-      }
-
-      .polaroid::after {
-        bottom: 6px;
-        font-size: 14px;
+      /* With a mouse, show the remove button only on hover or keyboard focus */
+      @media (hover: hover) {
+        .remove-btn { opacity: 0; transition: opacity 0.2s; }
+        .polaroid:hover .remove-btn, .remove-btn:focus-visible { opacity: 1; }
       }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .polaroid { animation: none; transition: none; }
+    }
   </style>
 </head>
 <body>
 
+  <header class="header">
+    <p class="eyebrow">For Aizel</p>
+    <h1>Moments</h1>
+    <div class="rule"></div>
+  </header>
+
   <div class="controls">
-    <a href="index.html" class="btn btn-secondary">‹ Back to Card</a>
-    
-    <button class="btn" onclick="document.getElementById('fileInput').click()">
-      📸 Add New
-    </button>
+    <a href="index.html" class="btn btn-secondary">‹ Back</a>
+    <button class="btn" onclick="document.getElementById('fileInput').click()">Add photos</button>
     <input type="file" id="fileInput" accept="image/*" multiple onchange="handleFiles(event)">
   </div>
 
   <div class="gallery-container" id="gallery">
     <div class="empty-state" id="emptyState">
-      <h2>No memories uploaded yet! 💕</h2>
-      <p>Click "Add New" to start building your scrapbook.</p>
+      <h2>No photographs yet</h2>
+      <p>Select "Add photos" to begin the collection.</p>
     </div>
   </div>
 
@@ -287,44 +224,35 @@
     // Handle file selection
     function handleFiles(event) {
       const files = event.target.files;
-      
-      if (files.length > 0) {
-        // Hide empty state message
-        emptyState.style.display = 'none';
-        
-        // Loop through all selected images
-        for (let i = 0; i < files.length; i++) {
-          const file = files[i];
-          
-          if (file.type.startsWith('image/')) {
-            const imageUrl = URL.createObjectURL(file);
-            createPolaroid(imageUrl);
-          }
+
+      for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        if (file.type.startsWith('image/')) {
+          emptyState.style.display = 'none';
+          createPolaroid(URL.createObjectURL(file));
         }
       }
-      
+
       // Reset input so the same file can be uploaded again if needed
       event.target.value = '';
     }
 
-    // Create the polaroid card
+    // Create the framed print
     function createPolaroid(imageUrl) {
       const polaroid = document.createElement('div');
       polaroid.className = 'polaroid';
-      
-      // Create image element
+
       const img = document.createElement('img');
       img.src = imageUrl;
       img.alt = 'Uploaded memory';
 
-      // Create remove button
       const removeBtn = document.createElement('button');
       removeBtn.className = 'remove-btn';
       removeBtn.textContent = '×';
       removeBtn.setAttribute('aria-label', 'Remove photo');
       removeBtn.onclick = function(e) {
-        e.stopPropagation(); // Prevent clicking through
-        polaroid.style.transform = 'scale(0)';
+        e.stopPropagation();
+        polaroid.style.transform = 'scale(0.9)';
         polaroid.style.opacity = '0';
         setTimeout(() => {
           polaroid.remove();
@@ -336,53 +264,12 @@
       polaroid.appendChild(img);
       polaroid.appendChild(removeBtn);
       gallery.appendChild(polaroid);
-
-      // Create a little burst of hearts when a photo is added!
-      createHeartBurst();
     }
 
-    // Check if gallery is empty to show the placeholder text
+    // Show the placeholder text again when the gallery is empty
     function checkEmptyState() {
-      const polaroids = document.querySelectorAll('.polaroid');
-      if (polaroids.length === 0) {
+      if (document.querySelectorAll('.polaroid').length === 0) {
         emptyState.style.display = 'block';
-      }
-    }
-
-    // Floating background hearts
-    function createBgHeart() {
-      const heart = document.createElement("div");
-      heart.classList.add("bg-heart");
-      const heartEmojis = ['💗', '🌸', '✨', '💕', '🌷', '💖'];
-      heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = Math.random() * 25 + 15 + "px";
-      heart.style.animationDuration = (Math.random() * 5 + 8) + "s";
-      document.body.appendChild(heart);
-
-      setTimeout(() => {
-        heart.remove();
-      }, 13000);
-    }
-    
-    // Start spawning background hearts
-    setInterval(createBgHeart, 600);
-
-    // Simple heart burst effect when an image uploads
-    function createHeartBurst() {
-      for (let i = 0; i < 5; i++) {
-        setTimeout(() => {
-          const heart = document.createElement("div");
-          heart.classList.add("bg-heart");
-          heart.innerText = '💕';
-          heart.style.left = (40 + Math.random() * 20) + "vw";
-          heart.style.bottom = "0";
-          heart.style.fontSize = "30px";
-          heart.style.animationDuration = "3s";
-          heart.style.zIndex = "50";
-          document.body.appendChild(heart);
-          setTimeout(() => heart.remove(), 3000);
-        }, i * 150);
       }
     }
   </script>
