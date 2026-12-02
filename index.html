@@ -3,113 +3,221 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-  <title>For Aizel</title>
-  <meta name="theme-color" content="#f4efe7" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+  <title>Aizel 🌸</title>
+  <meta name="theme-color" content="#ffc2d4" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
 
   <style>
-    :root {
-      --bg: #f4efe7;
-      --card: #fffdf9;
-      --ink: #2b2326;
-      --muted: #7b6e71;
-      --accent: #6e1f35;
-      --accent-soft: #f6ecee;
-      --gold: #b89b6a;
-      --line: #e4dacb;
-      --serif: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
-      --sans: 'Helvetica Neue', Helvetica, Arial, 'Segoe UI', sans-serif;
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
     html {
-      background: var(--bg); /* matches the page when it rubber-bands on phones */
+      background: #ffc2d4; /* matches the gradient when the page rubber-bands on phones */
       -webkit-text-size-adjust: 100%;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation; /* no double-tap zoom when tapping quickly */
+      user-select: none;
+      -webkit-user-select: none;
+      font-family: inherit;
     }
 
     body {
       min-height: 100vh;
       min-height: 100dvh;
-      padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+      padding: max(24px, env(safe-area-inset-top)) 0 max(24px, env(safe-area-inset-bottom));
       overflow-x: hidden;
-      font-family: var(--sans);
-      background: var(--bg);
-      color: var(--ink);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      /* Soft pink gradients */
+      background: linear-gradient(135deg, #ffe1ec 0%, #ffc2d4 25%, #ffb3c6 50%, #ffc2d4 75%, #ffe1ec 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
       display: flex;
       justify-content: center;
       align-items: center;
+      color: #8a2b56; /* Deep pink text */
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' style='font-size:24px;'><text y='20'>✨</text></svg>") 12 12, auto;
     }
 
-    button {
-      font-family: inherit;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: manipulation; /* no double-tap zoom when tapping quickly */
-      user-select: none;
-      -webkit-user-select: none;
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating hearts */
+    .sparkle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 14px;
+      animation: sparkleFade 1s linear forwards;
+      z-index: 9999;
+    }
+
+    @keyframes sparkleFade {
+      0% { transform: scale(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-20px) scale(1.5) rotate(90deg); opacity: 0; }
+    }
+
+    .heart {
+      position: fixed;
+      top: 0;
+      color: rgba(255, 77, 133, 0.4); /* Hot pink */
+      animation: floatUp 8s linear infinite;
+      pointer-events: auto;
       cursor: pointer;
+      text-shadow: 0 0 10px rgba(255, 77, 133, 0.3);
+      transition: transform 0.3s ease, filter 0.3s ease;
+      z-index: 5;
     }
 
-    button:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
+    @media (hover: hover) {
+      .heart:hover {
+        transform: scale(1.5);
+        filter: brightness(1.3);
+      }
     }
 
-    /* Card with an inner hairline frame, like a printed invitation */
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.3) rotate(0deg); opacity: 0; }
+      10% { opacity: 0.6; }
+      50% { opacity: 0.8; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) scale(1) rotate(360deg); opacity: 0; }
+    }
+
+    /* Glassmorphism card */
     .card {
-      width: 100%;
-      max-width: 440px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      box-shadow: 0 20px 50px rgba(43, 35, 38, 0.08);
-      padding: 14px;
-      animation: fadeIn 0.8s ease-out;
-    }
-
-    .frame {
-      border: 1px solid var(--gold);
-      border-radius: 2px;
-      padding: 34px 18px 22px;
+      background: rgba(255, 255, 255, 0.25);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 50px 40px;
+      border-radius: 30px;
       text-align: center;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 
+        0 8px 32px rgba(255, 77, 133, 0.15),
+        0 0 60px rgba(255, 126, 179, 0.1),
+        inset 0 0 30px rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      animation: fadeIn 1.5s ease-out;
+      position: relative;
+      z-index: 10;
     }
 
+    /* Hover effects only where there is a real pointer, so they don't stick after a tap */
+    @media (hover: hover) {
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow:
+          0 12px 40px rgba(255, 77, 133, 0.25),
+          0 0 70px rgba(255, 126, 179, 0.2),
+          inset 0 0 30px rgba(255, 255, 255, 0.5);
+      }
+    }
+    
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+      from { 
+        opacity: 0; 
+        transform: translateY(30px) scale(0.95); 
+      }
+      to { 
+        opacity: 1; 
+        transform: translateY(0) scale(1); 
+      }
     }
 
-    .eyebrow {
-      font-size: 11.5px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: linear-gradient(135deg, rgba(255, 77, 133, 0.3), rgba(255, 126, 179, 0.3), rgba(255, 77, 133, 0.3));
+      border-radius: 32px;
+      z-index: -1;
+      opacity: 0.5;
+      filter: blur(8px);
     }
 
     h1 {
-      font-family: var(--serif);
-      font-weight: 500;
-      font-size: clamp(30px, 8.6vw, 38px);
-      line-height: 1.15;
-      min-height: 1.15em;
-      text-wrap: balance;
-    }
-
-    .rule {
-      width: 44px;
-      height: 1px;
-      background: var(--gold);
-      margin: 20px auto;
+      font-size: 28px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      color: #a83c6b;
+      text-shadow: 0 2px 10px rgba(255, 77, 133, 0.2);
+      min-height: 40px;
     }
 
     .subtitle {
-      font-size: 14.5px;
+      min-height: 24px;
+      font-size: 15px;
+      opacity: 0.85;
       line-height: 1.6;
-      color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 25px;
+      color: #c54d80;
+    }
+
+    .compliment {
+      font-size: 16px;
+      font-style: italic;
+      color: #d15c8c;
+      flex: 1;
+      opacity: 0;
+      animation: fadeInCompliment 0.8s ease forwards;
+      line-height: 1.5;
+    }
+
+    .phrase-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      min-height: 100px; /* keeps the card from jumping between short and long phrases */
+      margin-bottom: 25px;
+    }
+
+    .arrow-btn {
+      padding: 0;
+      background: rgba(255, 255, 255, 0.4);
+      border: 2px solid rgba(255, 77, 133, 0.3);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      color: #a83c6b;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    @media (hover: hover) {
+      .arrow-btn:hover {
+        background: rgba(255, 77, 133, 0.2);
+        transform: scale(1.1);
+        border-color: rgba(255, 77, 133, 0.5);
+      }
+    }
+
+    .arrow-btn:active {
+      transform: scale(0.9);
+      background: rgba(255, 77, 133, 0.25);
+    }
+
+    @keyframes fadeInCompliment {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* Mood selector */
@@ -117,119 +225,256 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 22px;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
     .mood-btn {
-      min-height: 40px;
-      padding: 8px 15px;
-      border: 1px solid var(--line);
-      border-radius: 2px;
-      background: transparent;
-      color: var(--ink);
-      font-family: var(--serif);
-      font-size: 18px;
-      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
-    }
-
-    .mood-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    /* Message: full width, arrows underneath */
-    .phrase-container {
-      display: flex;
-      flex-wrap: wrap;
+      padding: 10px 18px;
+      border: 2px solid rgba(255, 77, 133, 0.3);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      color: #a83c6b;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px 28px;
-      padding: 20px 0;
-      margin-bottom: 22px;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .compliment {
-      order: -1;
-      flex: 0 0 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 112px; /* keeps the card from jumping between short and long phrases */
-      font-family: var(--serif);
-      font-size: 21px;
-      font-style: italic;
-      line-height: 1.4;
-      color: var(--accent);
-      text-wrap: pretty;
-      opacity: 0;
-      animation: fadeInCompliment 0.8s ease forwards;
-      touch-action: pan-y; /* lets the swipe gesture work without blocking scroll */
-    }
-
-    @keyframes fadeInCompliment {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .arrow-btn {
-      width: 44px;
-      height: 44px;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: transparent;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      font-size: 20px;
-      color: var(--accent);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .arrow-btn:active { background: var(--accent-soft); }
-
-    /* Actions */
-    .action-buttons {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn {
-      min-height: 50px;
-      padding: 12px 10px;
-      border: 1px solid var(--line);
-      border-radius: 2px;
-      background: transparent;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      line-height: 1.3;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    }
-
-    .btn:active { transform: scale(0.98); }
-
-    .btn-primary {
-      grid-column: 1 / -1;
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
+      gap: 6px;
     }
 
     @media (hover: hover) {
-      .mood-btn:hover, .arrow-btn:hover, .btn:hover { border-color: var(--accent); }
-      .btn-primary:hover { background: #5a182b; }
+      .mood-btn:hover {
+        background: rgba(255, 77, 133, 0.2);
+        transform: scale(1.05);
+      }
     }
 
-    @media (min-width: 600px) {
-      .frame { padding: 44px 34px 30px; }
+    .mood-btn.active {
+      background: linear-gradient(135deg, rgba(255, 77, 133, 0.6), rgba(255, 126, 179, 0.6));
+      color: white;
+      border-color: transparent;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 15px;
+    }
+
+    button {
+      padding: 14px 24px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(255, 77, 133, 0.8), rgba(255, 126, 179, 0.8));
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      box-shadow: 
+        0 4px 15px rgba(255, 77, 133, 0.3),
+        0 0 20px rgba(255, 126, 179, 0.2);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (hover: hover) {
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow:
+          0 6px 20px rgba(255, 77, 133, 0.4),
+          0 0 30px rgba(255, 126, 179, 0.3);
+      }
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button:focus-visible {
+      outline: 3px solid #a83c6b;
+      outline-offset: 3px;
+    }
+
+    button::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    button:active::after {
+      width: 200px;
+      height: 200px;
+    }
+
+    /* Typing cursor */
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 28px;
+      background: #ff4d85;
+      margin-left: 2px;
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Heart burst effect */
+    .heart-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .heart-burst span {
+      position: absolute;
+      font-size: 24px;
+      animation: burst 1s ease-out forwards;
+    }
+
+    @keyframes burst {
+      0% {
+        transform: translate(0, 0) scale(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(1);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive design */
+    @media (max-width: 480px) {
+      .card {
+        width: calc(100% - 32px);
+        padding: 32px 20px 24px;
+        border-radius: 26px;
+      }
+
+      h1 {
+        font-size: 22px;
+        margin-bottom: 10px;
+      }
+
+      .subtitle {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      /* Moods: one tidy row of five tiles, emoji on top */
+      .mood-selector {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin-bottom: 16px;
+      }
+
+      .mood-btn {
+        flex-direction: column;
+        justify-content: center;
+        gap: 4px;
+        min-height: 60px;
+        padding: 8px 2px;
+        border-radius: 16px;
+        border-width: 1.5px;
+        font-size: 11px;
+        letter-spacing: 0;
+      }
+
+      .mood-emoji {
+        font-size: 22px;
+        line-height: 1;
+      }
+
+      /* Message gets the full card width; arrows sit underneath it */
+      .phrase-container {
+        flex-wrap: wrap;
+        gap: 10px 28px;
+        min-height: 0;
+        margin-bottom: 20px;
+      }
+
+      .compliment {
+        order: -1;
+        flex: 0 0 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100px;
+        font-size: 16px;
+        touch-action: pan-y; /* lets the swipe gesture work without blocking scroll */
+      }
+
+      .arrow-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 20px;
+      }
+
+      /* Actions: even 2 x 2 grid with thumb-sized buttons */
+      .action-buttons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 0;
+      }
+
+      .action-buttons button {
+        min-height: 50px;
+        padding: 10px 8px;
+        font-size: 13px;
+        line-height: 1.2;
+        letter-spacing: 0;
+        border-radius: 18px;
+      }
+
+      .glow {
+        width: 220px;
+        height: 220px;
+      }
+    }
+
+    /* Very small phones */
+    @media (max-width: 340px) {
+      .card {
+        width: calc(100% - 20px);
+        padding: 26px 14px 20px;
+      }
+
+      .mood-btn {
+        font-size: 10px;
+      }
+    }
+
+    /* Soft glow effect */
+    .glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255, 77, 133, 0.15) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.2); opacity: 0.8; }
     }
 
     /* Calm everything down for people who ask for less motion */
@@ -244,44 +489,48 @@
 </head>
 
 <body>
-  <main class="card">
-    <div class="frame">
-      <p class="eyebrow">For Aizel</p>
-      <h1 id="greeting"></h1>
-      <div class="rule"></div>
-      <p class="subtitle">How are you feeling today?</p>
+  <div class="glow" style="top: 10%; left: 10%;"></div>
+  <div class="glow" style="bottom: 10%; right: 10%; animation-delay: 2s;"></div>
 
-      <div class="mood-selector" id="moodSelector">
-        <button class="mood-btn" data-mood="happy" aria-pressed="false">Happy</button>
-        <button class="mood-btn" data-mood="sad" aria-pressed="false">Sad</button>
-        <button class="mood-btn" data-mood="tired" aria-pressed="false">Tired</button>
-        <button class="mood-btn" data-mood="loved" aria-pressed="false">Loved</button>
-        <button class="mood-btn" data-mood="excited" aria-pressed="false">Excited</button>
-      </div>
-
-      <div class="phrase-container">
-        <button class="arrow-btn" id="prevBtn" onclick="previousPhrase()" aria-label="Previous message">‹</button>
-        <p class="compliment" id="compliment" aria-live="polite"></p>
-        <button class="arrow-btn" id="nextBtn" onclick="nextPhrase()" aria-label="Next message">›</button>
-      </div>
-
-      <div class="action-buttons">
-        <button class="btn" onclick="sendVirtualHug()">A hug</button>
-        <button class="btn" onclick="sendLove()">A kind word</button>
-        <button class="btn" onclick="makeSmile()">Another note</button>
-        <button class="btn" onclick="window.location.href='animated-flower.html'">Flowers</button>
-        <button class="btn btn-primary" onclick="window.location.href='detdet.html'">An invitation</button>
-        <!-- <button class="btn" onclick="window.location.href='gallery.html'">Moments</button> -->
-      </div>
+  <div class="card">
+    <h1 id="greeting"></h1>
+    <p class="subtitle" id="subtitle"></p>
+    
+    <div class="mood-selector" id="moodSelector">
+      <button class="mood-btn" data-mood="happy" aria-pressed="false"><span class="mood-emoji">😊</span>Happy</button>
+      <button class="mood-btn" data-mood="sad" aria-pressed="false"><span class="mood-emoji">😢</span>Sad</button>
+      <button class="mood-btn" data-mood="tired" aria-pressed="false"><span class="mood-emoji">😴</span>Tired</button>
+      <button class="mood-btn" data-mood="loved" aria-pressed="false"><span class="mood-emoji">💕</span>Loved</button>
+      <button class="mood-btn" data-mood="excited" aria-pressed="false"><span class="mood-emoji">🎉</span>Excited</button>
     </div>
-  </main>
+
+    <div class="phrase-container">
+      <button class="arrow-btn" id="prevBtn" onclick="previousPhrase()" aria-label="Previous message">‹</button>
+      <p class="compliment" id="compliment" aria-live="polite"></p>
+      <button class="arrow-btn" id="nextBtn" onclick="nextPhrase()" aria-label="Next message">›</button>
+    </div>
+    
+    <div class="action-buttons">
+      <button onclick="sendVirtualHug()">🤗 Virtual Hug</button>
+      <button onclick="sendLove()">💕 Send Love</button>
+      <button onclick="makeSmile()">✨ Make You Smile</button>
+      <button onclick="window.location.href='animated-flower.html'">🌸 See Flower</button>
+      <button onclick="window.location.href='detdet.html'">💌 I Have a Question</button>
+      <!-- <button onclick="window.location.href='gallery.html'">📸 See Gallery</button> -->
+    </div>
+  </div>
 
   <script>
     const greetings = [
-      "Hello, Aizel.",
-      "Good to see you, Aizel.",
-      "Welcome back, Aizel.",
-      "A note for you, Aizel."
+      "Hello, babi 💕",
+      "Hi, bab 🌸",
+      "Hello, Aizel ✨"
+    ];
+
+    const subtitles = [
+      "How are you feeling today?",
+      "Pick your mood below",
+      "This space is all about you"
     ];
 
     const moodMessages = {
@@ -297,7 +546,7 @@
         "I hope nothing steals that smile today.",
         "Seeing you happy makes everything feel lighter.",
         "You deserve days full of this kind of joy.",
-        "Your energy right now is really beautiful.",
+        "Your energy right now is really beautiful, babi.",
         "Stay in that good mood a little longer, please.",
         "You’re literally a walking good vibe.",
         "Protect that happiness at all costs.",
@@ -318,7 +567,7 @@
         "Your joy feels like calm after a long day.",
         "I hope your heart remembers this feeling.",
         "You deserve happiness that feels safe, not temporary.",
-        "You smiling like this makes the world feel softer.",
+        "You smiling like this makes the world feel softer, babi.",
         "I hope nothing interrupts this peaceful moment for you.",
         "You look like someone who finally feels okay again.",
         "Your happiness feels deeper than just a mood.",
@@ -336,7 +585,7 @@
         "Seeing you like this feels like a small blessing.",
         "I hope your heart smiles even when your face isn’t.",
         "You’re the kind of happy that feels real and rare.",
-        "Your joy makes everything feel a little less heavy.",
+        "Your joy makes everything feel a little less heavy, bab.",
         "I hope life keeps being kind to you like this.",
         "You deserve a happiness that sits deeply in your soul.",
         "Your smile feels like it belongs in peaceful moments.",
@@ -356,7 +605,7 @@
       sad: [
         "It's okay to feel sad sometimes. You're not alone.",
         "Even on hard days, you're still wonderful.",
-        "Take your time. Healing happens at its own pace.",
+        "Take your time, bab. Healing happens at its own pace.",
         "Sending you the gentlest hug right now.",
         "I’m here, even if things feel heavy.",
         "You don’t have to carry everything alone.",
@@ -379,7 +628,7 @@
         "I hope you’re being gentle with yourself right now.",
         "You’re allowed to pause and just exist.",
         "Even storms inside you will eventually calm down.",
-        "I’m sitting with you in this feeling, even quietly.",
+        "I’m sitting with you in this feeling, even quietly, babi.",
         "You’re not a burden for feeling this way.",
         "It’s okay to not have answers right now.",
         "You’re still worthy, even in this moment.",
@@ -396,7 +645,7 @@
         "You don’t need to pretend you're okay for me.",
         "It’s safe to feel what you're feeling right now.",
         "I hope your heart gets some quiet soon.",
-        "You’re still deserving of love in this state.",
+        "You’re still deserving of love in this state, bab.",
         "Even if it hurts now, it won’t stay this way.",
         "I hope you let yourself slow down completely.",
         "You’re not alone in this moment.",
@@ -412,7 +661,7 @@
         "Let yourself be human right now.",
         "I hope you’re being patient with yourself.",
         "You are still deeply cared for, even here.",
-        "It’s okay if you just want quiet right now.",
+        "It’s okay if you just want quiet right now, bab.",
         "I’m not disappointed in you, ever.",
         "You’re doing your best, even if it doesn’t feel like it.",
         "I hope you feel a little less alone reading this.",
@@ -442,7 +691,7 @@
         "You’ve done enough already.",
         "Soft days are still important days.",
         "Recharge slowly, I’ll be here.",
-        "You don’t need to prove anything by overworking yourself.",
+        "You don’t need to prove anything by overworking yourself, bab.",
         "It’s okay to slow down without feeling guilty.",
         "Your exhaustion is valid.",
         "You’re allowed to take a real break, not just a short pause.",
@@ -458,7 +707,7 @@
         "I hope you let yourself breathe fully right now.",
         "You’re not falling behind by resting.",
         "Your body knows when it needs a pause.",
-        "You’ve been strong long enough, now rest.",
+        "You’ve been strong long enough, now rest, bab.",
         "It’s okay if today is just about recovery.",
         "You don’t have to earn rest, you already deserve it.",
         "Even your thoughts deserve a quiet moment.",
@@ -474,7 +723,7 @@
         "You’ve been holding so much, it’s okay to release it.",
         "I hope your body feels lighter soon.",
         "You deserve a slow and peaceful reset.",
-        "Even resting you is still you doing your best.",
+        "Even resting you is still you doing your best, babi.",
         "You’re allowed to pause the pressure.",
         "I hope you’re not ignoring your tiredness.",
         "You don’t have to be available for everything.",
@@ -491,7 +740,7 @@
         "You are so incredibly loved, more than you know.",
         "You deserve all the love in the world.",
         "Your heart is beautiful and worthy of everything.",
-        "You're someone's favorite person, always remember that.",
+        "You're someone's favorite person, always remember that, babi.",
         "You’re cared for more than you realize.",
         "Even when you don’t feel it, you are loved.",
         "You matter deeply.",
@@ -578,7 +827,7 @@
         "You’re built for big things.",
         "Let that excitement lead you forward.",
         "Whatever has you this excited, I hope it turns out even better than you imagined.",
-        "I love how your whole face lights up when you're excited.",
+        "I love how your whole face lights up when you're excited, babi.",
         "Tell me everything about it later, okay?",
         "You deserve every good thing that's on its way to you.",
         "Seeing you this excited makes me excited too.",
@@ -596,7 +845,7 @@
         "Don't let anyone make this moment smaller.",
         "Your happy energy could power the whole city right now.",
         "I hope you get exactly what you're hoping for.",
-        "Enjoy the butterflies, they mean something good is coming.",
+        "Enjoy the butterflies, they mean something good is coming, bab.",
         "You look like someone with a really good story to tell.",
         "Whatever it is, you've got this.",
         "I can't wait to hear how it goes.",
@@ -614,7 +863,7 @@
         "I hope the excitement stays long after today.",
         "Watching you look forward to something is my favorite view.",
         "Don't hold back, be as excited as you want.",
-        "You're about to make today a really good one.",
+        "You're about to make today a really good one, babi.",
         "Dream as big as you like, I believe in all of it.",
         "The way you get excited over little things is so precious.",
         "I hope everything lines up perfectly for you.",
@@ -634,7 +883,7 @@
       "Your kindness radiates in ways you might not even notice.",
       "Simply being you is enough, and that's wonderful.",
       "You bring a special kind of warmth wherever you go.",
-      "The world is better with you in it.",
+      "The world is better with you in it, bab.",
       "Your grace and elegance are truly captivating.",
       "You have this calm energy that makes things feel easier.",
       "It’s honestly comforting just talking to you.",
@@ -662,7 +911,7 @@
       "You make people feel a little less heavy just by being there.",
       "You have this rare ability to feel both gentle and strong at the same time.",
       "Talking to you feels like a pause from all the noise.",
-      "You carry a kind of peace that people don’t forget easily.",
+      "You carry a kind of peace that people don’t forget easily, bab.",
       "There’s a depth in you that shows even in small moments.",
       "You make sincerity feel effortless.",
       "You have a presence that lingers in a good way.",
@@ -680,68 +929,12 @@
       "There’s a quiet beauty in how you exist.",
       "You’re the kind of person people feel grateful to know.",
       "You make warmth feel like a personality trait.",
-      "You have a presence that feels softly unforgettable.",
+      "You have a presence that feels softly unforgettable, babi.",
       "You make people feel a little more understood just by listening.",
       "There’s something really pure in the way you carry yourself.",
       "You don’t need to try hard, you’re already enough.",
       "You make calm feel like something you can hold.",
       "You feel like a safe moment in a busy world."
-    ];
-
-    const hugMessages = [
-      "Sending you the warmest virtual hug.",
-      "You're wrapped in love right now.",
-      "A gentle hug from across the screen.",
-      "Consider yourself hugged, beautiful soul.",
-      "Tight virtual hug for you, take it slowly.",
-      "You're safe in this hug.",
-      "Holding you gently right now.",
-      "Soft hug coming your way.",
-      "I hope this hug makes your day lighter.",
-      "Just a little reminder you're cared for.",
-      "Hugging you through the screen.",
-      "You don't have to face things alone.",
-      "A calm, quiet hug just for you.",
-      "I'm sending comfort, not just a hug.",
-      "Let this hug stay with you for a while.",
-      "You're being hugged extra gently today.",
-      "Warm thoughts wrapped around you.",
-      "If hugs could fix things, this one would try.",
-      "Soft support in hug form for you.",
-      "You're not alone in this moment.",
-      "A long, steady hug for your heart.",
-      "Hug delivered with care and patience.",
-      "Rest in this hug for a bit.",
-      "Just breathing with you in this hug.",
-      "A quiet hug for your tired moments."
-    ];
-
-    const loveMessages = [
-      "You are so loved.",
-      "Sending you all my love.",
-      "You deserve endless love and happiness.",
-      "Your heart is precious and beautiful.",
-      "You're deeply cared for, more than you think.",
-      "I hope you feel a little more loved right now.",
-      "You matter so much.",
-      "There's so much warmth being sent your way.",
-      "You deserve love that feels safe and real.",
-      "I hope your heart feels a bit lighter today.",
-      "You are important, always.",
-      "You're not alone, even for a second.",
-      "You deserve gentle love every day.",
-      "Someone out there is really glad you exist.",
-      "You are appreciated more than you know.",
-      "You bring a lot of good into this world.",
-      "You deserve to be treated with care.",
-      "I hope love finds you in small ways today.",
-      "You are enough, just as you are.",
-      "You're quietly special in your own way.",
-      "I'm rooting for your happiness always.",
-      "You deserve peace in your heart.",
-      "You are valued, even on your silent days.",
-      "Keep this love close to you today.",
-      "You're someone worth cherishing."
     ];
 
     let currentMood = null;
@@ -750,6 +943,32 @@
     let swapTimer = null;
 
     const complimentEl = document.getElementById("compliment");
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Typing animation (Array.from keeps emoji from being split in half mid-type)
+    function typeText(element, text, speed = 80) {
+      if (reducedMotion) {
+        element.textContent = text;
+        return;
+      }
+
+      const chars = Array.from(text);
+      const typed = document.createTextNode('');
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      element.replaceChildren(typed, cursor);
+
+      let i = 0;
+      function type() {
+        if (i < chars.length) {
+          typed.data += chars[i++];
+          setTimeout(type, speed);
+        } else {
+          cursor.remove();
+        }
+      }
+      type();
+    }
 
     // Fade the current phrase out and the new one in
     function showPhrase() {
@@ -787,25 +1006,137 @@
       });
 
       showRandomFrom(moodMessages[mood]);
+
+      // Burst from the button itself (works for keyboard and touch too)
+      const rect = button.getBoundingClientRect();
+      createHeartBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
     }
 
     document.querySelectorAll('.mood-btn').forEach(btn => {
       btn.addEventListener('click', () => selectMood(btn.dataset.mood, btn));
     });
 
-    function sendVirtualHug() { showRandomFrom(hugMessages); }
-
-    function sendLove() { showRandomFrom(loveMessages); }
-
-    function makeSmile() {
-      showRandomFrom(currentMood ? moodMessages[currentMood] : compliments);
+    // Send virtual hug
+    function sendVirtualHug() {
+      const hugMessages = [
+        "Sending you the warmest virtual hug.",
+        "You're wrapped in love right now.",
+        "A gentle hug from across the screen.",
+        "Consider yourself hugged, beautiful soul.",
+        "Tight virtual hug for you, take it slowly.",
+        "You're safe in this hug.",
+        "Holding you gently right now.",
+        "Soft hug coming your way.",
+        "I hope this hug makes your day lighter.",
+        "Just a little reminder you're cared for.",
+        "Hugging you through the screen.",
+        "You don't have to face things alone.",
+        "A calm, quiet hug just for you.",
+        "I'm sending comfort, not just a hug.",
+        "Let this hug stay with you for a while.",
+        "You're being hugged extra gently today.",
+        "Warm thoughts wrapped around you.",
+        "If hugs could fix things, this one would try.",
+        "Soft support in hug form for you.",
+        "You're not alone in this moment.",
+        "A long, steady hug for your heart.",
+        "Hug delivered with care and patience.",
+        "Rest in this hug for a bit.",
+        "Just breathing with you in this hug.",
+        "A quiet hug for your tired moments."
+      ];
+    
+      showRandomFrom(hugMessages);
+      createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
     }
 
+    // Send love
+    function sendLove() {
+      const loveMessages = [
+        "You are so loved, babi.",
+        "Sending you all my love.",
+        "You deserve endless love and happiness.",
+        "Your heart is precious and beautiful.",
+        "You're deeply cared for, more than you think.",
+        "I hope you feel a little more loved right now.",
+        "You matter so much.",
+        "There's so much warmth being sent your way.",
+        "You deserve love that feels safe and real.",
+        "I hope your heart feels a bit lighter today.",
+        "You are important, always.",
+        "You're not alone, even for a second.",
+        "You deserve gentle love every day.",
+        "Someone out there is really glad you exist.",
+        "You are appreciated more than you know.",
+        "You bring a lot of good into this world.",
+        "You deserve to be treated with care.",
+        "I hope love finds you in small ways today.",
+        "You are enough, just as you are.",
+        "You're quietly special in your own way.",
+        "I'm rooting for your happiness always.",
+        "You deserve peace in your heart.",
+        "You are valued, even on your silent days.",
+        "Keep this love close to you today.",
+        "You're someone worth cherishing."
+      ];
+      
+      showRandomFrom(loveMessages);
+
+      // Create multiple heart bursts
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          createHeartBurst(
+            Math.random() * window.innerWidth,
+            Math.random() * window.innerHeight
+          );
+        }, i * 200);
+      }
+    }
+
+    // Make smile
+    function makeSmile() {
+      showRandomFrom(currentMood ? moodMessages[currentMood] : compliments);
+      createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
+    }
+
+    // Heart burst effect
+    function createHeartBurst(x, y) {
+      const burst = document.createElement('div');
+      burst.className = 'heart-burst';
+      burst.style.left = x + 'px';
+      burst.style.top = y + 'px';
+      
+      const emojis = ['💗', '🌸', '✨', '💕', '🌷', '💖', '😊', '💝'];
+      
+      for (let i = 0; i < 12; i++) {
+        const span = document.createElement('span');
+        span.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        
+        const angle = (i / 12) * Math.PI * 2;
+        const distance = 50 + Math.random() * 50;
+        const tx = Math.cos(angle) * distance;
+        const ty = Math.sin(angle) * distance;
+        
+        span.style.setProperty('--tx', tx + 'px');
+        span.style.setProperty('--ty', ty + 'px');
+        
+        burst.appendChild(span);
+      }
+      
+      document.body.appendChild(burst);
+      
+      setTimeout(() => {
+        burst.remove();
+      }, 1000);
+    }
+
+    // Previous phrase
     function previousPhrase() {
       currentPhraseIndex = (currentPhraseIndex - 1 + currentPhrases.length) % currentPhrases.length;
       showPhrase();
     }
 
+    // Next phrase
     function nextPhrase() {
       currentPhraseIndex = (currentPhraseIndex + 1) % currentPhrases.length;
       showPhrase();
@@ -842,9 +1173,65 @@
       if (e.target.closest('button') && navigator.vibrate) navigator.vibrate(8);
     });
 
-    // Start
-    document.getElementById("greeting").textContent = greetings[Math.floor(Math.random() * greetings.length)];
-    showRandomFrom(compliments);
+    // Initialize with typing animation
+    function initialize() {
+      // Load a phrase immediately
+      showRandomFrom(compliments);
+
+      setTimeout(() => {
+        typeText(document.getElementById("greeting"), greetings[Math.floor(Math.random() * greetings.length)], 100);
+      }, 500);
+      
+      setTimeout(() => {
+        typeText(document.getElementById("subtitle"), subtitles[Math.floor(Math.random() * subtitles.length)], 60);
+      }, 2000);
+    }
+
+    // Magic Sparkle Trail
+    document.addEventListener('pointermove', function(e) {
+      if (!reducedMotion && Math.random() > 0.85) { // Creates sparkles randomly as you move
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+        const sparkleEmojis = ['✨', '⭐', '💖'];
+        sparkle.textContent = sparkleEmojis[Math.floor(Math.random() * sparkleEmojis.length)];
+        sparkle.style.left = (e.clientX - 10) + 'px';
+        sparkle.style.top = (e.clientY - 10) + 'px';
+        document.body.appendChild(sparkle);
+        
+        setTimeout(() => sparkle.remove(), 1000);
+      }
+    });
+
+    // Floating hearts generator
+    function createHeart() {
+      if (document.hidden) return; // don't pile up hearts in a background tab
+
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      
+      const heartEmojis = ['💗', '🌸', '✨', '💕', '🌷', '💖'];
+      heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 25 + 12 + "px";
+      heart.style.animationDuration = (Math.random() * 4 + 6) + "s";
+
+      // Add click handler
+      heart.addEventListener('click', (e) => {
+        createHeartBurst(e.clientX, e.clientY);
+        heart.remove();
+      });
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 10000);
+    }
+
+    // Start everything
+    initialize();
+    if (!reducedMotion) setInterval(createHeart, 500);
   </script>
 
 </body>
