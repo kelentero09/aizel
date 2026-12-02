@@ -244,6 +244,11 @@
 
     .choice[aria-pressed="true"] .tick { opacity: 1; }
 
+    .choices.pair { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .choices.pair .choice { padding: 10px 6px; justify-content: center; text-align: center; }
+    .choices.pair .tick { display: none; } /* the highlight is enough in this narrow row */
+    .field-label.first { margin-top: 0; }
+
     .field-label {
       display: block;
       margin: 18px 0 8px;
@@ -334,7 +339,7 @@
     <section class="step active" data-step="0">
       <div class="big-emoji">💌</div>
       <h1>Hi babi, will you be my date?</h1>
-      <span class="date-pill">📅 Sunday, December 13, 2026</span>
+      <span class="date-pill">📅 Dec 13, Dec 27 or Jan 3</span>
       <p class="sub">Just you, me, and one very good day. What do you say?</p>
       <div class="ask-buttons">
         <button class="btn" id="yesBtn" type="button">Yes 😘</button>
@@ -345,9 +350,16 @@
 
     <!-- Step 1: time -->
     <section class="step" data-step="1">
-            <h1>What time are you free?</h1>
-      <p class="sub">Pick whatever works for you on the 13th.</p>
-      <div class="choices" id="timeChoices">
+            <h1>When are you free?</h1>
+      <p class="sub">Pick the date and time that work best for you.</p>
+      <p class="field-label first" id="dateLabel">Which date?</p>
+      <div class="choices pair" id="dateChoices" role="group" aria-labelledby="dateLabel">
+        <button class="choice" type="button" aria-pressed="false" data-value="Sunday, December 13, 2026" data-short="the 13th"><span>Dec 13<small>Sunday</small></span><span class="tick">✓</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Sunday, December 27, 2026" data-short="the 27th"><span>Dec 27<small>Sunday</small></span><span class="tick">✓</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Sunday, January 3, 2027" data-short="January 3"><span>Jan 3<small>Sunday</small></span><span class="tick">✓</span></button>
+      </div>
+      <p class="field-label" id="timeLabel">What time?</p>
+      <div class="choices" id="timeChoices" role="group" aria-labelledby="timeLabel">
         <button class="choice" type="button" aria-pressed="false" data-value="Late morning (10 AM – 12 NN)"><span>Late morning<small>10 AM – 12 NN</small></span><span class="tick">✓</span></button>
         <button class="choice" type="button" aria-pressed="false" data-value="Afternoon (1 PM – 5 PM)"><span>Afternoon<small>1 PM – 5 PM</small></span><span class="tick">✓</span></button>
         <button class="choice" type="button" aria-pressed="false" data-value="Evening (6 PM – 9 PM)"><span>Evening<small>6 PM – 9 PM</small></span><span class="tick">✓</span></button>
@@ -402,8 +414,8 @@
     <section class="step" data-step="4">
       <div class="big-emoji">💕</div>
       <h1>It's a date!</h1>
-      <span class="date-pill">📅 Sunday, December 13, 2026</span>
-      <p class="sub">I got your answer. Dress cute, I'll bring the kiss. See you on the 13th. 😘</p>
+      <span class="date-pill" id="finalDate"></span>
+      <p class="sub">I got your answer. Dress cute, I'll bring the kiss. See you on <span id="finalDay">the day</span>. 😘</p>
       <div class="nav">
         <a class="btn" href="index.html">Back to your card</a>
       </div>
@@ -415,7 +427,6 @@
     // Where her answer is sent (FormSubmit forwards it to this inbox).
     const SEND_TO = 'kelentero09@gmail.com';
     const ENDPOINT = 'https://formsubmit.co/ajax/' + SEND_TO;
-    const DATE_LABEL = 'Sunday, December 13, 2026';
 
     const steps = [...document.querySelectorAll('.step')];
     const dots = [...document.querySelectorAll('.dot')];
@@ -429,6 +440,10 @@
       document.getElementById('dots').style.visibility = n === 4 ? 'hidden' : 'visible';
       window.scrollTo({ top: 0, behavior: 'smooth' });
       if (n === 3) renderSummary();
+      if (n === 4 && chosenDate()) {
+        document.getElementById('finalDate').textContent = '📅 ' + chosenDate().label;
+        document.getElementById('finalDay').textContent = chosenDate().short;
+      }
     }
 
     /* ---------- Background hearts ---------- */
@@ -536,6 +551,10 @@
     document.querySelectorAll('.choice').forEach(btn => {
       btn.addEventListener('click', () => {
         const on = btn.getAttribute('aria-pressed') === 'true';
+        if (btn.closest('#dateChoices')) {
+          // Only one date at a time
+          document.querySelectorAll('#dateChoices .choice').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        }
         btn.setAttribute('aria-pressed', String(!on));
         document.getElementById('timeError').textContent = '';
         document.getElementById('activityError').textContent = '';
@@ -544,6 +563,12 @@
 
     const picked = id => [...document.querySelectorAll('#' + id + ' .choice[aria-pressed="true"]')].map(b => b.dataset.value);
     const val = id => document.getElementById(id).value.trim();
+
+    // The date she picked, or null if she hasn't chosen yet
+    function chosenDate() {
+      const b = document.querySelector('#dateChoices .choice[aria-pressed="true"]');
+      return b ? { label: b.dataset.value, short: b.dataset.short } : null;
+    }
 
     function answers() {
       const times = picked('timeChoices');
@@ -555,6 +580,10 @@
 
     function validate(step) {
       const a = answers();
+      if (step === 1 && !chosenDate()) {
+        document.getElementById('timeError').textContent = 'Please pick a date first.';
+        return false;
+      }
       if (step === 1 && a.times.length === 0) {
         document.getElementById('timeError').textContent = "Pick a time first. I can't wait forever 😜";
         return false;
@@ -575,7 +604,7 @@
     function renderSummary() {
       const a = answers();
       const rows = [
-        ['Date', DATE_LABEL],
+        ['Date', chosenDate().label],
         ['Time', a.times.join('\n')],
         ['What we\'ll do', a.acts.join('\n')]
       ];
@@ -599,11 +628,11 @@
     function buildPayload() {
       const a = answers();
       return {
-        _subject: 'She said yes: date on December 13',
+        _subject: 'She said yes: date on ' + chosenDate().label.replace(/^\w+, /, '').replace(/, \d{4}$/, ''),
         _template: 'table',
         _captcha: 'false',
         Answer: 'Yes',
-        Date: DATE_LABEL,
+        Date: chosenDate().label,
         'Time available': a.times.join(' | '),
         'Wants to do': a.acts.join(' | '),
         'Times she tried the No button': String(noCount),
