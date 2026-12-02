@@ -337,7 +337,7 @@
       <span class="date-pill">📅 Sunday, December 13, 2026</span>
       <p class="sub">Just you, me, and one very good day. What do you say?</p>
       <div class="ask-buttons">
-        <button class="btn" id="yesBtn" type="button">Yes</button>
+        <button class="btn" id="yesBtn" type="button">Yes 😘</button>
         <button class="btn btn-secondary" id="noBtn" type="button">No</button>
       </div>
       <p class="tease" id="tease" aria-live="polite"></p>
@@ -351,7 +351,7 @@
         <button class="choice" type="button" aria-pressed="false" data-value="Late morning (10 AM – 12 NN)"><span>Late morning<small>10 AM – 12 NN</small></span><span class="tick">✓</span></button>
         <button class="choice" type="button" aria-pressed="false" data-value="Afternoon (1 PM – 5 PM)"><span>Afternoon<small>1 PM – 5 PM</small></span><span class="tick">✓</span></button>
         <button class="choice" type="button" aria-pressed="false" data-value="Evening (6 PM – 9 PM)"><span>Evening<small>6 PM – 9 PM</small></span><span class="tick">✓</span></button>
-        <button class="choice" type="button" aria-pressed="false" data-value="Whole day"><span>The whole day<small>No need to rush</small></span><span class="tick">✓</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="The whole day: I'm all urs babi 🤪"><span>I'm all urs babi 🤪<small>The whole day</small></span><span class="tick">✓</span></button>
       </div>
       <label class="field-label" for="exactTime">Or tell me the exact time (optional)</label>
       <input class="field" id="exactTime" type="text" maxlength="80" placeholder="e.g. 2:30 PM until 8 PM" autocomplete="off" />
@@ -365,13 +365,13 @@
     <!-- Step 2: activities -->
     <section class="step" data-step="2">
             <h1>What do you want to do?</h1>
-      <p class="sub">Choose as many as you like. I'll plan around your picks.</p>
+      <p class="sub">Choose as many as you like.</p>
       <div class="choices two" id="activityChoices">
-        <button class="choice" type="button" aria-pressed="false" data-value="Movie date at the cinema"><span>Movie date<small>Cinema + popcorn</small></span><span class="tick">✓</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Movie date at the cinema"><span>Movie date<small>Cinema and popcorn</small></span><span class="tick">✓</span></button>
         <button class="choice" type="button" aria-pressed="false" data-value="Photobooth"><span>Photobooth<small>If we find one</small></span><span class="tick">✓</span></button>
         <button class="choice" type="button" aria-pressed="false" data-value="Dinner date"><span>Dinner date<small>Somewhere nice</small></span><span class="tick">✓</span></button>
-        <button class="choice" type="button" aria-pressed="false" data-value="Coffee / dessert café"><span>Coffee &amp; dessert<small>Café hopping</small></span><span class="tick">✓</span></button>
-        <button class="choice" type="button" aria-pressed="false" data-value="Arcade"><span>Arcade<small>A few games together</small></span><span class="tick">✓</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Coffee / dessert café"><span>Coffee &amp; dessert<small>Something sweet</small></span><span class="tick">✓</span></button>
+        <button class="choice" type="button" aria-pressed="false" data-value="Arcade"><span>Arcade<small>Loser buys the snacks</small></span><span class="tick">✓</span></button>
       </div>
       <label class="field-label" for="ownIdea">Have your own idea? Tell me</label>
       <input class="field" id="ownIdea" type="text" maxlength="200" placeholder="Anything you want to do" autocomplete="off" />
@@ -384,13 +384,13 @@
 
     <!-- Step 3: summary + send -->
     <section class="step" data-step="3">
-            <h1>Here's our date plan</h1>
-      <p class="sub">Check it, then send it to me.</p>
+            <h1>Our date plan</h1>
+      <p class="sub">Please review the details, then send me your answer.</p>
       <dl class="summary" id="summary"></dl>
       <p class="error" id="sendError" aria-live="polite"></p>
       <div class="nav">
         <button class="btn btn-secondary" type="button" data-back>‹</button>
-        <button class="btn" type="button" id="sendBtn">Send my answer</button>
+        <button class="btn" type="button" id="sendBtn">Send it to me 😘</button>
       </div>
       <div class="fallback" id="fallback">
         <p>It didn't go through, but don't worry. Tap below to send it to me directly.</p>
@@ -403,7 +403,7 @@
       <div class="big-emoji">💕</div>
       <h1>It's a date!</h1>
       <span class="date-pill">📅 Sunday, December 13, 2026</span>
-      <p class="sub">I got your answer, and I'm already looking forward to it. Thank you for saying yes.</p>
+      <p class="sub">I got your answer. Dress cute, I'll bring the kiss. See you on the 13th. 😘</p>
       <div class="nav">
         <a class="btn" href="index.html">Back to your card</a>
       </div>
@@ -471,11 +471,12 @@
     const noBtn = document.getElementById('noBtn');
     const tease = document.getElementById('tease');
     const teases = [
-      "Oops, too slow.",
-      "That button seems a little shy.",
-      "Maybe try the pink one?",
-      "It keeps running away.",
-      "Yes is right there."
+      "Nice try 😜",
+      "That button is shy. I'm not.",
+      "The pink one is much friendlier.",
+      "You know you want to say yes 😏",
+      "Still no? I can do this all day.",
+      "Okay, now you're just playing hard to get."
     ];
 
     // The button never gives up: every attempt sends it somewhere else on screen.
@@ -555,11 +556,11 @@
     function validate(step) {
       const a = answers();
       if (step === 1 && a.times.length === 0) {
-        document.getElementById('timeError').textContent = 'Please pick a time or type one in.';
+        document.getElementById('timeError').textContent = "Pick a time first. I can't wait forever 😜";
         return false;
       }
       if (step === 2 && a.acts.length === 0) {
-        document.getElementById('activityError').textContent = 'Please choose at least one, or tell me your idea.';
+        document.getElementById('activityError').textContent = 'Pick at least one, or tell me your own idea.';
         return false;
       }
       return true;
@@ -641,7 +642,7 @@
         setMailto(payload);
         document.getElementById('fallback').classList.add('show');
         sendBtn.disabled = false;
-        sendBtn.textContent = 'Try again';
+        sendBtn.textContent = 'Try again 😘';
       }
     });
 
