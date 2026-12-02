@@ -511,9 +511,6 @@
     </div>
     
     <div class="action-buttons">
-      <button onclick="sendVirtualHug()">🤗 Virtual Hug</button>
-      <button onclick="sendLove()">💕 Send Love</button>
-      <button onclick="makeSmile()">✨ Make You Smile</button>
       <button onclick="window.location.href='animated-flower.html'">🌸 See Flower</button>
       <button onclick="window.location.href='detdet.html'">💌 I Have a Question</button>
       <!-- <button onclick="window.location.href='gallery.html'">📸 See Gallery</button> -->
@@ -1015,89 +1012,6 @@
     document.querySelectorAll('.mood-btn').forEach(btn => {
       btn.addEventListener('click', () => selectMood(btn.dataset.mood, btn));
     });
-
-    // Send virtual hug
-    function sendVirtualHug() {
-      const hugMessages = [
-        "Sending you the warmest virtual hug.",
-        "You're wrapped in love right now.",
-        "A gentle hug from across the screen.",
-        "Consider yourself hugged, beautiful soul.",
-        "Tight virtual hug for you, take it slowly.",
-        "You're safe in this hug.",
-        "Holding you gently right now.",
-        "Soft hug coming your way.",
-        "I hope this hug makes your day lighter.",
-        "Just a little reminder you're cared for.",
-        "Hugging you through the screen.",
-        "You don't have to face things alone.",
-        "A calm, quiet hug just for you.",
-        "I'm sending comfort, not just a hug.",
-        "Let this hug stay with you for a while.",
-        "You're being hugged extra gently today.",
-        "Warm thoughts wrapped around you.",
-        "If hugs could fix things, this one would try.",
-        "Soft support in hug form for you.",
-        "You're not alone in this moment.",
-        "A long, steady hug for your heart.",
-        "Hug delivered with care and patience.",
-        "Rest in this hug for a bit.",
-        "Just breathing with you in this hug.",
-        "A quiet hug for your tired moments."
-      ];
-    
-      showRandomFrom(hugMessages);
-      createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
-    }
-
-    // Send love
-    function sendLove() {
-      const loveMessages = [
-        "You are so loved, babi.",
-        "Sending you all my love.",
-        "You deserve endless love and happiness.",
-        "Your heart is precious and beautiful.",
-        "You're deeply cared for, more than you think.",
-        "I hope you feel a little more loved right now.",
-        "You matter so much.",
-        "There's so much warmth being sent your way.",
-        "You deserve love that feels safe and real.",
-        "I hope your heart feels a bit lighter today.",
-        "You are important, always.",
-        "You're not alone, even for a second.",
-        "You deserve gentle love every day.",
-        "Someone out there is really glad you exist.",
-        "You are appreciated more than you know.",
-        "You bring a lot of good into this world.",
-        "You deserve to be treated with care.",
-        "I hope love finds you in small ways today.",
-        "You are enough, just as you are.",
-        "You're quietly special in your own way.",
-        "I'm rooting for your happiness always.",
-        "You deserve peace in your heart.",
-        "You are valued, even on your silent days.",
-        "Keep this love close to you today.",
-        "You're someone worth cherishing."
-      ];
-      
-      showRandomFrom(loveMessages);
-
-      // Create multiple heart bursts
-      for (let i = 0; i < 5; i++) {
-        setTimeout(() => {
-          createHeartBurst(
-            Math.random() * window.innerWidth,
-            Math.random() * window.innerHeight
-          );
-        }, i * 200);
-      }
-    }
-
-    // Make smile
-    function makeSmile() {
-      showRandomFrom(currentMood ? moodMessages[currentMood] : compliments);
-      createHeartBurst(window.innerWidth / 2, window.innerHeight / 2);
-    }
 
     // Heart burst effect
     function createHeartBurst(x, y) {
